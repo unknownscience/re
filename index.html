@@ -9,7 +9,7 @@
 .search-wrap {  
   margin-bottom: 20px;  
   text-align: center;  
-} 
+}  
 #search-input {
   width: 90%;
   max-width: 400px;
@@ -32,7 +32,7 @@
   background-color: #2a2a2a;
 }
 
-/* ===== COROA CLICÁVEL ===== */
+/* ===== COROA CLICÁVEL (A QUE FICA) ===== */
 .personagem.creator-fav .crown-badge {
   position: absolute;
   top: 8px;
@@ -46,10 +46,17 @@
   cursor: pointer;
   z-index: 10;
   transition: transform 0.3s ease;
+  animation: crownFloat 3s ease-in-out infinite; /* Adicionado para ela flutuar continuamente */
 }
 
 .personagem.creator-fav .crown-badge:hover {
   transform: scale(1.15);
+}
+
+/* Leve flutuação da coroa */
+@keyframes crownFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
 }
 
 .personagem.hidden {
@@ -134,7 +141,7 @@ body {
   transition: transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s ease, border-color 0.3s ease;
 }
 
-/* Flutuação contínua */
+/* Flutuação contínua do card */
 @keyframes floatCard {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-6px); }
@@ -150,7 +157,7 @@ body {
   height: 200%;
   background: linear-gradient(120deg, transparent 40%, rgba(255,255,255,0.06) 50%, transparent 60%);
   transform: rotate(25deg) translateX(-100%);
-  animation: shine 2s linear infinite; /* LOOP infinito */
+  animation: shine 2s linear infinite; 
   opacity: 1;
 }
 
@@ -227,10 +234,12 @@ body {
 ::-webkit-scrollbar-thumb:hover { background: #444; }
 </style>  
 </head>  
-<body>    
+<body>  
+
 <div class="search-wrap">  
   <input type="text" id="search-input" placeholder="Search..." />  
 </div>  
+
 <nav class="filtros-wrap">  
   <div class="filtros">  
     <button data-filter="all" class="active">Todos</button>  
@@ -240,6 +249,7 @@ body {
     <button data-filter="onepunch">One Punch Man</button>  
   </div>  
 </nav>  
+
 <main class="gallery-wrap">  
   <div class="gallery-personagens" id="main-gallery">  
     <!-- PERSONAGENS EXISTENTES -->  
@@ -256,69 +266,54 @@ body {
     <div class="personagem" data-anime="dan-da-dan"><img src="https://i.postimg.cc/Pr7TZtYH/Novo-projeto-1-EA02D6A.png"><h2>Ken Takakura</h2></div>  
     <div class="personagem hidden" data-anime="dan-da-dan"><img src="https://i.postimg.cc/SxdH37Tx/Picsart-25-11-03-00-25-39-215.jpg"><h2>Kōki Yukishiro</h2></div>  
     <div class="personagem hidden" data-anime="dan-da-dan"><img src="https://i.postimg.cc/Qtw2S86H/Picsart-25-11-03-00-37-52-262.jpg"><h2>Jiji & Mau Olhado</h2></div>  
-    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/nLwQssZR/Novo-projeto-1-EC7CA8A.png"><h2>Itadori Yuuji</h2></div>     
-    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/fLmTwkb9/Novo-projeto-1-FB59169.png"><h2>Hiromi Higuruma</h2></div>     
-    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/sxn5jBMk/Novo-projeto-AED2C2B.png"><h2>Choso</h2></div>     
-    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/hGG2W7pV/Novo-projeto-1-65A192E.png"><h2>Satoru Gojo</h2></div>     
-    <div class="personagem creator-fav" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/DzQMnTT1/Novo-projeto-1-3272CEB.png"><h2>Toji Fushiguro</h2></div>     
-    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/cHx0NhPp/Novo-projeto-1-459E052.png"><h2>Ryomen Sukuna</h2></div>     
-    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/NFtTt3QM/Novo-projeto-1-CA4F8D8.png"><h2>Megumi Fushiguro</h2></div>     
-    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/zf51npDX/Novo-projeto-1-4A8CB02.png"><h2>Yuta Okkotsu</h2></div>      
-    <div class="personagem" data-anime="one-piece"><img src="https://i.postimg.cc/cLvqgy1s/Picsart-25-11-18-15-51-18-090.jpg"><h2>Smoker</h2></div>     
-    <div class="personagem" data-anime="one-piece"><img src="https://i.postimg.cc/RVZN8hNL/Picsart-25-11-05-19-54-08-438.jpg"><h2>Roronoa Zoro</h2></div>     
-    <div class="personagem" data-anime="one-piece"><img src="https://i.postimg.cc/43XS6DsV/Untitled74-20251118174649.png"><h2>Portgas D. Ace</h2></div>     
-    <div class="personagem" data-anime="one-piece"><img src="https://i.postimg.cc/yYbQdhyF/Untitled78-20251122023103.png"><h2>Crocodile</h2></div>     
-    <div class="personagem" data-anime="one-piece"><img src="https://i.postimg.cc/pXbQ10ky/Untitled77-20251122023642.png"><h2>Nami</h2></div>     
-    <div class="personagem" data-anime="one-piece"><img src="https://i.postimg.cc/m2zq76kx/Untitled79-20251122024447.png"><h2>Sanji</h2></div>      
-    <div class="personagem" data-anime="onepunch"><img src="https://i.postimg.cc/JhWWCzmr/Picsart-25-11-03-00-23-50-498.jpg"><h2>Garou</h2></div>     
-    <div class="personagem" data-anime="onepunch"><img src="https://i.postimg.cc/g2tTzgZH/59-Sem-Titulo-20251113131616.png"><h2>Genos</h2></div>     
-    <div class="personagem" data-anime="onepunch"><img src="https://i.postimg.cc/MZCtztYg/66-Sem-Titulo-20251113145108.png"><h2>Tatsumaki</h2></div>     
+    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/nLwQssZR/Novo-projeto-1-EC7CA8A.png"><h2>Itadori Yuuji</h2></div>    
+    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/fLmTwkb9/Novo-projeto-1-FB59169.png"><h2>Hiromi Higuruma</h2></div>    
+    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/sxn5jBMk/Novo-projeto-AED2C2B.png"><h2>Choso</h2></div>    
+    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/hGG2W7pV/Novo-projeto-1-65A192E.png"><h2>Satoru Gojo</h2></div>    
+    <div class="personagem creator-fav" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/DzQMnTT1/Novo-projeto-1-3272CEB.png"><h2>Toji Fushiguro</h2></div>    
+    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/cHx0NhPp/Novo-projeto-1-459E052.png"><h2>Ryomen Sukuna</h2></div>    
+    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/NFtTt3QM/Novo-projeto-1-CA4F8D8.png"><h2>Megumi Fushiguro</h2></div>    
+    <div class="personagem" data-anime="jujutsu-kaisen"><img src="https://i.postimg.cc/zf51npDX/Novo-projeto-1-4A8CB02.png"><h2>Yuta Okkotsu</h2></div>  
+    <div class="personagem" data-anime="one-piece"><img src="https://i.postimg.cc/cLvqgy1s/Picsart-25-11-18-15-51-18-090.jpg"><h2>Smoker</h2></div>    
+    <div class="personagem" data-anime="one-piece"><img src="https://i.postimg.cc/RVZN8hNL/Picsart-25-11-05-19-54-08-438.jpg"><h2>Roronoa Zoro</h2></div>    
+    <div class="personagem" data-anime="one-piece"><img src="https://i.postimg.cc/43XS6DsV/Untitled74-20251118174649.png"><h2>Portgas D. Ace</h2></div>    
+    <div class="personagem" data-anime="one-piece"><img src="https://i.postimg.cc/yYbQdhyF/Untitled78-20251122023103.png"><h2>Crocodile</h2></div>    
+    <div class="personagem" data-anime="one-piece"><img src="https://i.postimg.cc/pXbQ10ky/Untitled77-20251122023642.png"><h2>Nami</h2></div>    
+    <div class="personagem" data-anime="one-piece"><img src="https://i.postimg.cc/m2zq76kx/Untitled79-20251122024447.png"><h2>Sanji</h2></div>  
+    <div class="personagem" data-anime="onepunch"><img src="https://i.postimg.cc/JhWWCzmr/Picsart-25-11-03-00-23-50-498.jpg"><h2>Garou</h2></div>    
+    <div class="personagem" data-anime="onepunch"><img src="https://i.postimg.cc/g2tTzgZH/59-Sem-Titulo-20251113131616.png"><h2>Genos</h2></div>    
+    <div class="personagem" data-anime="onepunch"><img src="https://i.postimg.cc/MZCtztYg/66-Sem-Titulo-20251113145108.png"><h2>Tatsumaki</h2></div>    
     <div class="personagem" data-anime="onepunch"><img src="https://i.postimg.cc/2yY6wVvN/68-Sem-Titulo-20251113163136.png"><h2>Saitama</h2></div>  
   </div>  
 </main>  
+
 <script>  
 document.addEventListener('DOMContentLoaded', () => {  
   const buttons = document.querySelectorAll('.filtros button');  
   const personagens = document.querySelectorAll('.personagem');  
   const gallery = document.getElementById('main-gallery');  
+  const searchInput = document.getElementById('search-input');  
   
+  // Configura os elementos de cada personagem
   personagens.forEach(p => {  
     const favImg = document.createElement('img');  
     favImg.src = 'https://i.postimg.cc/brrwbPHr/Red-simple-heart-symbol-only.png';  
     favImg.classList.add('favorite-png');  
     p.appendChild(favImg);  
-    
-    const searchInput = document.getElementById('search-input');  
-  
-    searchInput.addEventListener('input', () => {  
-      const query = searchInput.value.toLowerCase();  
-  
-      personagens.forEach(p => {  
-        const name = p.querySelector('h2').textContent.toLowerCase();  
-        if (name.includes(query)) {  
-          p.style.display = 'inline-block';  
-        } else {  
-          p.style.display = 'none';  
-        }  
-      });  
-  
-      applyCascade();  
-    });  
 
+    // Injeta a estrutura de favorito do criador apenas nos cards marcados
     if (p.classList.contains('creator-fav')) {
-      // cria coroa clicável
       const crown = document.createElement('div');
       crown.classList.add('crown-badge');
       p.appendChild(crown);
 
-      // cria banner
       const banner = document.createElement('div');
       banner.classList.add('fav-banner');
       banner.textContent = "Este personagem é o favorito do criador!";
       p.appendChild(banner);
 
       crown.addEventListener('click', (e) => {
-        e.stopPropagation();
+        e.stopPropagation(); // Impede o clique de ativar o coração de favorito comum
         p.classList.add('show-banner');
 
         setTimeout(() => {
@@ -327,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    // Clique comum para favoritar com o coração
     p.addEventListener('click', () => {  
       if (!p.classList.contains('favoritado')) {  
         p.classList.add('favoritado');  
@@ -344,13 +340,30 @@ document.addEventListener('DOMContentLoaded', () => {
       }  
     });  
   });  
+
+  // Input de busca corrigido
+  searchInput.addEventListener('input', () => {  
+    const query = searchInput.value.toLowerCase();  
   
+    personagens.forEach(p => {  
+      const name = p.querySelector('h2').textContent.toLowerCase();  
+      if (name.includes(query)) {  
+        p.style.display = 'inline-block';  
+      } else {  
+        p.style.display = 'none';  
+      }  
+    });  
+  
+    applyCascade();  
+  });
+  
+  // Função de animação em cascata  
   function applyCascade() {  
     let visibleCount = 0;  
     personagens.forEach(p => {  
       if (p.style.display !== 'none') {  
         p.style.animation = 'none';  
-        p.offsetHeight;  
+        p.offsetHeight; // Força reflow
         p.style.animation = `cardEntrance 0.5s ease both`;  
         p.style.animationDelay = `${visibleCount * 0.05}s`;  
         visibleCount++;  
@@ -360,6 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   applyCascade();  
   
+  // Filtros de categoria
   buttons.forEach(btn => {  
     btn.addEventListener('click', () => {  
       buttons.forEach(b => b.classList.remove('active'));  
