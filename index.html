@@ -115,6 +115,48 @@ body {
   transition: transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s ease, border-color 0.3s ease;
 }
 
+/* DETALHE ESTILIZADO DE ANIME (MOBILE FIRST) */
+/* Cria uma etiqueta angular dinâmica baseada no data-anime */
+.personagem::after {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 4px 10px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0px #000;
+  z-index: 3;
+}
+
+/* Cores específicas e textos para cada tipo de data-anime */
+.personagem[data-anime="dan-da-dan"]::after {
+  content: "DANDADAN";
+  background-color: #ff0055;
+  color: #fff;
+}
+
+.personagem[data-anime="jujutsu-kaisen"]::after {
+  content: "JJK";
+  background-color: #00ffcc;
+  color: #000;
+}
+
+.personagem[data-anime="one-piece"]::after {
+  content: "OP";
+  background-color: #ffcc00;
+  color: #000;
+}
+
+.personagem[data-anime="onepunch"]::after {
+  content: "OPM";
+  background-color: #ff6600;
+  color: #fff;
+}
+
 /* Flutuação contínua */
 @keyframes floatCard {
   0%, 100% { transform: translateY(0px); }
@@ -133,6 +175,7 @@ body {
   transform: rotate(25deg) translateX(-100%);
   animation: shine 2s linear infinite; 
   opacity: 1;
+  z-index: 1;
 }
 
 @keyframes shine {
@@ -140,18 +183,22 @@ body {
   100% { transform: rotate(25deg) translateX(100%); }
 }
 
-.personagem:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 12px 25px rgba(255,255,255,0.1);
-  border-color: #444;
+/* Ajuste mobile para toque: efeito sutil ao interagir */
+.personagem:active {
+  transform: scale(0.98);
+  border-color: #666;
 }
 
 .personagem img {
   border-radius: 14px;
   display: block;
-  max-height: 380px;
+  max-height: 340px; /* Reduzido levemente para melhor proporção em telas mobile */
   width: auto;
   pointer-events: none;
+  position: relative;
+  z-index: 2;
+  /* Filtro leve para destacar traços de anime na imagem */
+  filter: contrast(1.05) saturate(1.05);
 }
 
 .personagem h2 {
@@ -160,6 +207,8 @@ body {
   color: #e1e1e1;
   font-family: 'Quicksand', sans-serif;
   font-size: 1.1em;
+  position: relative;
+  z-index: 2;
 }
 
 /* Scrollbar estilizada */
