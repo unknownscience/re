@@ -34,7 +34,9 @@ body {
   display: flex;
   gap: 12px;
 }
-
+.slideshow img {
+  transition: opacity 0.3s ease;
+}
 .filtros button {
   font-family: 'Quicksand', sans-serif;
   font-weight: 600;
@@ -234,6 +236,23 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 300);
     });
   });
+});
+  // SLIDESHOW AUTOMÁTICO DOS PERSONAGENS
+document.querySelectorAll('.slideshow img').forEach(img => {
+  const images = img.dataset.images.split('|');
+  let current = 0;
+
+  setInterval(() => {
+    current = (current + 1) % images.length;
+
+    img.style.opacity = '0';
+
+    setTimeout(() => {
+      img.src = images[current];
+      img.style.opacity = '1';
+    }, 300);
+
+  }, 3000);
 });
 </script>
 </body>
