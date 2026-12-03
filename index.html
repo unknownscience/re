@@ -14,6 +14,10 @@
    CONFIGURAÇÕES GERAIS
 ================================= */
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   background-color: #0a0a0a;
   background-image: radial-gradient(#111 1px, transparent 1px);
@@ -35,13 +39,14 @@ body {
 
 .filtros-wrap {
   overflow-x: auto;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
   padding-bottom: 10px;
 }
 
 .filtros {
   display: flex;
   gap: 12px;
+  width: max-content;
 }
 
 .filtros button {
@@ -66,18 +71,30 @@ body {
 }
 
 /* =================================
-   GALERIA
+   GALERIA / CARROSSEL
 ================================= */
+
+.gallery-container {
+  position: relative;
+  width: 100%;
+}
 
 .gallery-wrap {
   overflow-x: auto;
-  padding-bottom: 30px;
-  padding-top: 10px;
+  overflow-y: hidden;
+  padding: 20px 5px 35px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #333 #0a0a0a;
+  scroll-snap-type: x mandatory;
 }
 
 .gallery-personagens {
   display: flex;
+  align-items: stretch;
   gap: 25px;
+  width: max-content;
+  min-width: 100%;
   transition: opacity 0.3s ease;
 }
 
@@ -88,12 +105,12 @@ body {
 @keyframes cardEntrance {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.95);
+    transform: translateY(25px) scale(0.90) rotateY(12deg);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1) rotateY(0);
   }
 }
 
@@ -112,6 +129,8 @@ body {
   overflow: hidden;
   box-shadow: 0 10px 25px rgba(0,0,0,0.6);
 
+  scroll-snap-align: center;
+
   animation:
     cardEntrance 0.6s ease backwards,
     floatCard 4s ease-in-out infinite;
@@ -119,18 +138,25 @@ body {
   transition:
     transform 0.4s cubic-bezier(.2,.8,.2,1),
     box-shadow 0.4s ease,
-    border-color 0.3s ease;
+    border-color 0.3s ease,
+    opacity 0.3s ease;
 }
 
-/* Flutuação contínua */
+.personagem:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: #555;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+}
+
+/* Flutuação */
 
 @keyframes floatCard {
   0%, 100% {
-    transform: translateY(0px);
+    translate: 0 0;
   }
 
   50% {
-    transform: translateY(-6px);
+    translate: 0 -6px;
   }
 }
 
@@ -184,7 +210,7 @@ body {
 }
 
 /* =================================
-   SLIDESHOW / TRANSIÇÃO GRADUAL
+   SLIDESHOW
 ================================= */
 
 .slideshow-frame {
@@ -207,9 +233,7 @@ body {
   height: auto;
   object-fit: contain;
   pointer-events: none;
-
   opacity: 0;
-
   transition: opacity 1.5s ease-in-out;
 }
 
@@ -236,6 +260,63 @@ body {
 }
 
 /* =================================
+   BOTÕES DO CARROSSEL
+================================= */
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+  border: 1px solid #444;
+
+  background: rgba(20,20,20,0.9);
+  color: white;
+
+  font-size: 25px;
+  cursor: pointer;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.carousel-btn:hover {
+  background: #e1e1e1;
+  color: #0a0a0a;
+  transform: translateY(-50%) scale(1.12);
+}
+
+.carousel-btn.prev {
+  left: 8px;
+}
+
+.carousel-btn.next {
+  right: 8px;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.carousel-btn:disabled:hover {
+  background: rgba(20,20,20,0.9);
+  color: white;
+  transform: translateY(-50%);
+}
+
+/* =================================
    SCROLLBAR
 ================================= */
 
@@ -257,13 +338,41 @@ body {
 }
 
 /* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media(max-width: 600px) {
+
+  body {
+    padding: 12px;
+  }
+
+  .gallery-personagens {
+    gap: 15px;
+  }
+
+  .carousel-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+}
+
+/* =================================
    ACESSIBILIDADE
 ================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .slideshow-frame img {
-    transition-duration: 0.01ms;
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
+
 }
 
 </style>
@@ -291,7 +400,13 @@ body {
      GALERIA DE PERSONAGENS
 ================================= -->
 
-<main class="gallery-wrap">
+<main class="gallery-container">
+
+<button class="carousel-btn prev" id="prevBtn" aria-label="Personagens anteriores">
+  &#10094;
+</button>
+
+<div class="gallery-wrap" id="galleryWrap">
 
 <div class="gallery-personagens" id="main-gallery">
 
@@ -364,7 +479,6 @@ body {
   <h2>Jiji & Mau Olhado</h2>
 </div>
 
-
 <!-- =================================
      JUJUTSU KAISEN
 ================================= -->
@@ -414,7 +528,6 @@ body {
   <h2>Kirara Hoshi</h2>
 </div>
 
-
 <!-- =================================
      ONE PIECE
 ================================= -->
@@ -448,7 +561,6 @@ body {
   <img src="https://i.postimg.cc/m2zq76kx/Untitled79-20251122024447.png">
   <h2>Sanji</h2>
 </div>
-
 
 <!-- =================================
      ALIEN STAGE
@@ -488,7 +600,7 @@ body {
     >
 
     <img
-      src="https://i.postimg.cc/13TrtjNr/Novo-projeto-12-508B146.png"
+      src="https://i.postimg.cc/X7L7WrzF/Novo-projeto-12-4235F20.png"
       class="is-hidden"
       alt="Till"
     >
@@ -499,7 +611,6 @@ body {
 
 </div>
 
-   
 <!-- MIZI: SLIDESHOW -->
 
 <div class="personagem slideshow" data-anime="alien-stage">
@@ -520,7 +631,7 @@ body {
     >
 
     <img
-      src="https://i.postimg.cc/Hx6z9shf/Novo-projeto-12-8090363.png"
+      src="https://i.postimg.cc/Vkb7PC75/Novo-projeto-12-F672F72.png"
       class="is-hidden"
       alt="Mizi"
     >
@@ -530,10 +641,15 @@ body {
   <h2>Mizi</h2>
 
 </div>
-   
-</div>
-</main>
 
+</div>
+</div>
+
+<button class="carousel-btn next" id="nextBtn" aria-label="Próximos personagens">
+  &#10095;
+</button>
+
+</main>
 
 <!-- =================================
      JAVASCRIPT
@@ -544,36 +660,130 @@ body {
 document.addEventListener('DOMContentLoaded', () => {
 
   const buttons = document.querySelectorAll('.filtros button');
-  const personagens = document.querySelectorAll('.personagem');
+  const personagens = [...document.querySelectorAll('.personagem')];
+
   const gallery = document.getElementById('main-gallery');
+  const galleryWrap = document.getElementById('galleryWrap');
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  /* =================================
+     CONTROLE DO CARROSSEL
+  ================================= */
+
+  function getVisibleCards() {
+    return personagens.filter(card =>
+      !card.classList.contains('hidden')
+    );
+  }
+
+  function updateButtons() {
+
+    const maxScroll =
+      galleryWrap.scrollWidth - galleryWrap.clientWidth;
+
+    prevBtn.disabled = galleryWrap.scrollLeft <= 2;
+    nextBtn.disabled =
+      galleryWrap.scrollLeft >= maxScroll - 2;
+
+  }
+
+  function moveCarousel(direction) {
+
+    const cards = getVisibleCards();
+
+    if (!cards.length) return;
+
+    const currentScroll = galleryWrap.scrollLeft;
+
+    let targetCard;
+
+    if (direction === 'next') {
+
+      targetCard = cards.find(card =>
+        card.offsetLeft >
+        currentScroll + galleryWrap.offsetLeft + 5
+      );
+
+      if (!targetCard) {
+        galleryWrap.scrollTo({
+          left: galleryWrap.scrollWidth,
+          behavior: 'smooth'
+        });
+        return;
+      }
+
+    } else {
+
+      const previousCards = cards.filter(card =>
+        card.offsetLeft <
+        currentScroll + galleryWrap.offsetLeft - 5
+      );
+
+      targetCard = previousCards[previousCards.length - 1];
+
+      if (!targetCard) {
+        galleryWrap.scrollTo({
+          left: 0,
+          behavior: 'smooth'
+        });
+        return;
+      }
+
+    }
+
+    const targetPosition =
+      targetCard.offsetLeft -
+      galleryWrap.offsetLeft;
+
+    galleryWrap.scrollTo({
+      left: targetPosition,
+      behavior: 'smooth'
+    });
+
+  }
+
+  nextBtn.addEventListener('click', () => {
+    moveCarousel('next');
+  });
+
+  prevBtn.addEventListener('click', () => {
+    moveCarousel('prev');
+  });
+
+  galleryWrap.addEventListener('scroll', updateButtons);
+
+  window.addEventListener('resize', updateButtons);
 
   /* =================================
      FILTROS
   ================================= */
 
   const initiallyHidden = new Set(
-    [...personagens].filter(p => p.classList.contains('hidden'))
+    personagens.filter(p => p.classList.contains('hidden'))
   );
+
+  let currentFilter = 'all';
+  let filterChanging = false;
 
   function applyFilter(filter) {
 
-    personagens.forEach(p => {
+    personagens.forEach(card => {
 
       const matches =
         filter === 'all' ||
-        p.getAttribute('data-anime') === filter;
+        card.getAttribute('data-anime') === filter;
 
       const shouldHide =
         !matches ||
-        (filter === 'all' && initiallyHidden.has(p));
+        (filter === 'all' && initiallyHidden.has(card));
 
-      p.classList.toggle('hidden', shouldHide);
+      card.classList.toggle('hidden', shouldHide);
 
-      if (!shouldHide) {
-        p.style.display = 'inline-block';
-      } else {
-        p.style.display = '';
-      }
+      card.style.display = shouldHide
+        ? 'none'
+        : '';
 
     });
 
@@ -587,33 +797,73 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let visibleCount = 0;
 
-    personagens.forEach(p => {
+    getVisibleCards().forEach(card => {
 
-      if (!p.classList.contains('hidden')) {
+      card.style.animation = 'none';
 
-        p.style.animation = 'none';
+      card.offsetHeight;
 
-        p.offsetHeight;
+      card.style.animation =
+        `cardEntrance 0.6s ease both,
+         floatCard 4s ease-in-out infinite`;
 
-        p.style.animation =
-          `cardEntrance 0.5s ease both, floatCard 4s ease-in-out infinite`;
+      card.style.animationDelay =
+        `${visibleCount * 0.07}s, 0s`;
 
-        p.style.animationDelay =
-          `${visibleCount * 0.05}s, 0s`;
-
-        visibleCount++;
-
-      }
+      visibleCount++;
 
     });
 
   }
 
-  applyCascade();
-
   /* =================================
-     EVENTOS DOS FILTROS
+     TROCA DE FILTROS
   ================================= */
+
+  function changeFilter(filter) {
+
+    if (filterChanging || filter === currentFilter) return;
+
+    filterChanging = true;
+
+    currentFilter = filter;
+
+    gallery.style.opacity = '0';
+
+    gallery.style.transform = 'translateY(12px)';
+
+    setTimeout(() => {
+
+      /* Troca os personagens */
+
+      applyFilter(filter);
+
+      /* RESET AUTOMÁTICO DO CARROSSEL */
+
+      galleryWrap.scrollTo({
+        left: 0,
+        behavior: 'instant'
+      });
+
+      /* Reinicia a animação dos novos cards */
+
+      applyCascade();
+
+      gallery.offsetHeight;
+
+      gallery.style.opacity = '1';
+      gallery.style.transform = 'translateY(0)';
+
+      setTimeout(() => {
+
+        filterChanging = false;
+        updateButtons();
+
+      }, 350);
+
+    }, 250);
+
+  }
 
   buttons.forEach(btn => {
 
@@ -625,22 +875,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const filter = btn.getAttribute('data-filter');
 
-      gallery.style.opacity = '0';
-
-      setTimeout(() => {
-
-        applyFilter(filter);
-
-        gallery.style.opacity = '1';
-
-        applyCascade();
-
-      }, 300);
+      changeFilter(filter);
 
     });
 
   });
-
 
   /* =================================
      SLIDESHOW COM CROSSFADE
@@ -667,7 +906,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       changing = true;
 
-      const nextIndex = (currentIndex + 1) % images.length;
+      const nextIndex =
+        (currentIndex + 1) % images.length;
+
       const nextLayer = 1 - visibleLayer;
 
       const incoming = layers[nextLayer];
@@ -678,15 +919,19 @@ document.addEventListener('DOMContentLoaded', () => {
         incoming.src = images[nextIndex];
 
         if (incoming.decode) {
+
           await incoming.decode();
+
         } else {
+
           await new Promise((resolve, reject) => {
+
             incoming.onload = resolve;
             incoming.onerror = reject;
-          });
-        }
 
-        /* Crossfade: uma imagem entra enquanto a outra sai */
+          });
+
+        }
 
         incoming.classList.remove('is-hidden');
         incoming.classList.add('is-visible');
@@ -699,7 +944,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       } catch (error) {
 
-        console.warn('Não foi possível carregar a imagem:', images[nextIndex]);
+        console.warn(
+          'Não foi possível carregar a imagem:',
+          images[nextIndex]
+        );
 
       } finally {
 
@@ -714,6 +962,13 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(changeImage, 5000);
 
   });
+
+  /* =================================
+     INICIALIZAÇÃO
+  ================================= */
+
+  applyCascade();
+  updateButtons();
 
 });
 
