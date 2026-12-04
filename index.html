@@ -424,6 +424,7 @@ button {
   transform: rotateY(180deg);
 }
 
+
 /* =========================================
    08 — FRENTE E VERSO
 ========================================= */
@@ -453,9 +454,10 @@ button {
 .card-front {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px;
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+  position: absolute;
   z-index: 1;
 }
 
@@ -472,11 +474,17 @@ button {
 .card-front::before {
   background:
     linear-gradient(
+      180deg,
+      rgba(0,0,0,.02) 35%,
+      rgba(0,0,0,.12) 60%,
+      rgba(0,0,0,.78) 100%
+    ),
+    linear-gradient(
       135deg,
-      rgba(255,255,255,.11),
-      transparent 22%,
+      rgba(255,255,255,.10),
+      transparent 25%,
       transparent 75%,
-      rgba(188,164,255,.06)
+      rgba(188,164,255,.07)
     );
 }
 
@@ -485,15 +493,15 @@ button {
 ========================================= */
 
 .card-image-area {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  flex: 1;
-  min-height: 0;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-radius: 15px;
+  border-radius: inherit;
   background:
     radial-gradient(ellipse at 50% 80%, rgba(160,135,207,.12), transparent 65%),
     rgba(0,0,0,.17);
@@ -502,14 +510,15 @@ button {
 .card-front > img,
 .card-image-area > img {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
-  border-radius: 11px;
+  object-position: center;
+  border-radius: inherit;
   pointer-events: none;
-  filter: saturate(.94);
+  filter: saturate(.96);
   transition:
     transform .7s var(--ease),
     filter .5s ease;
@@ -517,28 +526,35 @@ button {
 
 .personagem:hover .card-front > img,
 .personagem:hover .card-image-area > img {
-  transform: scale(1.035);
-  filter: saturate(1.06);
+  transform: scale(1.045);
+  filter: saturate(1.08);
 }
 
 .card-front h2 {
   width: 100%;
-  min-height: 25px;
+  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  color: #f5f1ff;
+  color: #fff;
   font-family: 'Manrope', sans-serif;
   font-size: .98rem;
   font-weight: 800;
   letter-spacing: -.3px;
   position: relative;
   z-index: 4;
+  padding: 8px 12px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.6);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(0,0,0,.18)
+  );
 }
 
 .card-front .front-subtitle {
-  color: var(--subtle);
+  color: #d0c6e4;
   font-size: .62rem;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -550,11 +566,12 @@ button {
 ========================================= */
 
 .slideshow-frame {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 15px;
+  border-radius: inherit;
   display: grid;
   place-items: center;
   background:
@@ -564,11 +581,12 @@ button {
 
 .slideshow-frame img {
   grid-area: 1 / 1;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
+  object-position: center;
   opacity: 0;
   transition: opacity 1.35s ease-in-out;
 }
@@ -580,6 +598,7 @@ button {
 .slideshow-frame img.is-hidden {
   opacity: 0;
 }
+
 
 /* =========================================
    11 — VERSO DO CARD
