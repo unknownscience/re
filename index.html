@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Galeria de Personagens</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 
@@ -82,15 +82,11 @@ body {
 .gallery-wrap {
   overflow-x: auto;
   overflow-y: hidden;
-
   padding: 25px 5px 40px;
-
   scrollbar-width: thin;
   scrollbar-color: #333 #0a0a0a;
-
   scroll-behavior: auto;
   scroll-snap-type: none;
-
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
 }
@@ -99,10 +95,8 @@ body {
   display: flex;
   align-items: center;
   gap: 25px;
-
   width: max-content;
   min-width: 100%;
-
   transition:
     opacity 0.35s ease,
     transform 0.35s ease;
@@ -125,59 +119,218 @@ body {
 }
 
 /* =================================
-   CARDS
+   CARD E ESTRUTURA 3D
 ================================= */
 
 .personagem {
   flex: 0 0 auto;
 
-  background: linear-gradient(145deg, #151515, #101010);
+  width: fit-content;
+  position: relative;
 
   border-radius: 18px;
-  text-align: center;
-  padding: 12px;
+  perspective: 1200px;
 
-  border: 1px solid #222;
-
-  position: relative;
-  overflow: hidden;
-
-  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
-
-  /* Escala controlada pelo carrossel */
   scale: var(--card-scale, 1);
 
-  /* Transição das laterais */
   transition:
     scale 0.45s cubic-bezier(.22,.61,.36,1),
     box-shadow 0.45s ease,
     border-color 0.35s ease;
 
   transform-origin: center center;
-
   will-change: scale;
 }
 
-/* Card central */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
 
-.personagem.active-card {
-  border-color: #444;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.65);
+  transform-style: preserve-3d;
+
+  transition:
+    transform 0.75s cubic-bezier(.2,.75,.25,1);
 }
 
-/* Hover */
+.personagem.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: relative;
+
+  border-radius: 18px;
+  border: 1px solid #222;
+
+  background: linear-gradient(145deg, #151515, #101010);
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  overflow: hidden;
+}
+
+/* =================================
+   FRENTE DO CARD
+================================= */
+
+.card-front {
+  padding: 12px;
+  text-align: center;
+
+  position: relative;
+  z-index: 1;
+}
+
+.card-front img {
+  border-radius: 14px;
+  display: block;
+
+  max-height: 380px;
+  max-width: 100%;
+
+  width: auto;
+
+  pointer-events: none;
+}
+
+/* =================================
+   VERSO DO CARD
+================================= */
+
+.card-back {
+  position: absolute;
+  inset: 0;
+
+  transform: rotateY(180deg);
+
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+
+  padding: 25px 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  background:
+    radial-gradient(circle at top, #292929 0%, transparent 65%),
+    linear-gradient(145deg, #191919, #090909);
+
+  border: 1px solid #444;
+
+  overflow-y: auto;
+}
+
+.card-back::before {
+  content: "";
+
+  position: absolute;
+  inset: 8px;
+
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px;
+
+  pointer-events: none;
+}
+
+.card-back h2 {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.3rem;
+  color: #fff;
+  margin: 0 0 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-back .anime-label {
+  color: #aaa;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-info {
+  width: 100%;
+  max-width: 240px;
+  position: relative;
+  z-index: 1;
+}
+
+.info-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #292929;
+  text-align: left;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item strong {
+  display: block;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.8rem;
+  color: #aaa;
+  margin-bottom: 3px;
+}
+
+.info-item span {
+  display: block;
+  font-size: 0.9rem;
+  color: #e8e8e8;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.card-hint {
+  margin-top: 18px;
+  font-size: 0.7rem;
+  color: #777;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+/* =================================
+   HOVER E DESTAQUE
+================================= */
+
+.personagem.active-card .card-front,
+.personagem.active-card .card-back {
+  border-color: #444;
+}
 
 .personagem:hover {
-  border-color: #666;
-  box-shadow: 0 18px 38px rgba(0,0,0,0.8);
   translate: 0 -6px;
+}
+
+.personagem:hover .card-front,
+.personagem:hover .card-back {
+  box-shadow: 0 18px 38px rgba(0,0,0,0.8);
+  border-color: #666;
+}
+
+.personagem.flipped:hover {
+  translate: 0 -3px;
 }
 
 /* =================================
    BRILHO CONTÍNUO
 ================================= */
 
-.personagem::before {
+.card-front::before {
   content: "";
 
   position: absolute;
@@ -198,7 +351,6 @@ body {
 
   animation: shine 2.5s linear infinite;
 
-  opacity: 1;
   pointer-events: none;
   z-index: 2;
 }
@@ -211,22 +363,6 @@ body {
   100% {
     transform: rotate(25deg) translateX(100%);
   }
-}
-
-/* =================================
-   IMAGENS
-================================= */
-
-.personagem > img {
-  border-radius: 14px;
-  display: block;
-
-  max-height: 380px;
-  max-width: 100%;
-
-  width: auto;
-
-  pointer-events: none;
 }
 
 /* =================================
@@ -279,7 +415,7 @@ body {
    NOMES
 ================================= */
 
-.personagem h2 {
+.card-front h2 {
   margin-top: 12px;
   margin-bottom: 5px;
 
@@ -392,11 +528,35 @@ body {
     font-size: 20px;
   }
 
+  .card-back {
+    padding: 18px 12px;
+  }
+
+  .card-back h2 {
+    font-size: 1.05rem;
+  }
+
+  .card-back .anime-label {
+    font-size: 0.65rem;
+  }
+
+  .info-item span {
+    font-size: 0.8rem;
+  }
 }
 
 /* =================================
    ACESSIBILIDADE
 ================================= */
+
+.personagem {
+  cursor: pointer;
+}
+
+.personagem:focus-visible {
+  outline: 2px solid #aaa;
+  outline-offset: 5px;
+}
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -419,7 +579,6 @@ body {
 ================================= -->
 
 <nav class="filtros-wrap">
-
   <div class="filtros">
 
     <button data-filter="all" class="active">Todos</button>
@@ -429,7 +588,6 @@ body {
     <button data-filter="one-piece">One Piece</button>
 
   </div>
-
 </nav>
 
 <!-- =================================
@@ -451,68 +609,250 @@ body {
       ================================= -->
 
       <div class="personagem" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/cH5XT4Wy/Novo-projeto-1-3DCFF9F.png">
-        <h2>Momo Ayase</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/cH5XT4Wy/Novo-projeto-1-3DCFF9F.png" alt="Momo Ayase">
+            <h2>Momo Ayase</h2>
+          </div>
+          <div class="card-back">
+            <h2>Momo Ayase</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/6pwLrGRN/Novo-projeto-1-087F9D8.png">
-        <h2>Jin Enjoji</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/6pwLrGRN/Novo-projeto-1-087F9D8.png" alt="Jin Enjoji">
+            <h2>Jin Enjoji</h2>
+          </div>
+          <div class="card-back">
+            <h2>Jin Enjoji</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem hidden" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/3NwkjZcR/Picsart-25-11-03-00-36-00-583.jpg">
-        <h2>Enenra</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/3NwkjZcR/Picsart-25-11-03-00-36-00-583.jpg" alt="Enenra">
+            <h2>Enenra</h2>
+          </div>
+          <div class="card-back">
+            <h2>Enenra</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/LsCcdDTN/Novo-projeto-1-88CB04B.png">
-        <h2>Evil Eye</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/LsCcdDTN/Novo-projeto-1-88CB04B.png" alt="Evil Eye">
+            <h2>Evil Eye</h2>
+          </div>
+          <div class="card-back">
+            <h2>Evil Eye</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem hidden" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/4dQcQy4K/Picsart-25-11-03-00-37-03-585.jpg">
-        <h2>Reiko Kashima</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/4dQcQy4K/Picsart-25-11-03-00-37-03-585.jpg" alt="Reiko Kashima">
+            <h2>Reiko Kashima</h2>
+          </div>
+          <div class="card-back">
+            <h2>Reiko Kashima</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem hidden" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/3rZjgSdR/Picsart-25-11-03-00-41-38-577.jpg">
-        <h2>Unji Zuma</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/3rZjgSdR/Picsart-25-11-03-00-41-38-577.jpg" alt="Unji Zuma">
+            <h2>Unji Zuma</h2>
+          </div>
+          <div class="card-back">
+            <h2>Unji Zuma</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem hidden" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/YCPzvvj8/Picsart-25-11-03-00-35-03-843.jpg">
-        <h2>Rin Sawaki</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/YCPzvvj8/Picsart-25-11-03-00-35-03-843.jpg" alt="Rin Sawaki">
+            <h2>Rin Sawaki</h2>
+          </div>
+          <div class="card-back">
+            <h2>Rin Sawaki</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem hidden" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/90BB01qr/Picsart-25-11-03-00-39-41-882.jpg">
-        <h2>Saint-Germain</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/90BB01qr/Picsart-25-11-03-00-39-41-882.jpg" alt="Saint-Germain">
+            <h2>Saint-Germain</h2>
+          </div>
+          <div class="card-back">
+            <h2>Saint-Germain</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/pdx7570Q/Novo-projeto-1-6B955F6.png">
-        <h2>Vamola</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/pdx7570Q/Novo-projeto-1-6B955F6.png" alt="Vamola">
+            <h2>Vamola</h2>
+          </div>
+          <div class="card-back">
+            <h2>Vamola</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/wTPY3gRS/Novo-projeto-1-5096710.png">
-        <h2>Aira Shiratori</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/wTPY3gRS/Novo-projeto-1-5096710.png" alt="Aira Shiratori">
+            <h2>Aira Shiratori</h2>
+          </div>
+          <div class="card-back">
+            <h2>Aira Shiratori</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/Pr7TZtYH/Novo-projeto-1-EA02D6A.png">
-        <h2>Ken Takakura</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/Pr7TZtYH/Novo-projeto-1-EA02D6A.png" alt="Ken Takakura">
+            <h2>Ken Takakura</h2>
+          </div>
+          <div class="card-back">
+            <h2>Ken Takakura</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem hidden" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/SxdH37Tx/Picsart-25-11-03-00-25-39-215.jpg">
-        <h2>Kōki Yukishiro</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/SxdH37Tx/Picsart-25-11-03-00-25-39-215.jpg" alt="Kōki Yukishiro">
+            <h2>Kōki Yukishiro</h2>
+          </div>
+          <div class="card-back">
+            <h2>Kōki Yukishiro</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem hidden" data-anime="dan-da-dan">
-        <img src="https://i.postimg.cc/Qtw2S86H/Picsart-25-11-03-00-37-52-262.jpg">
-        <h2>Jiji & Mau Olhado</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/Qtw2S86H/Picsart-25-11-03-00-37-52-262.jpg" alt="Jiji e Mau Olhado">
+            <h2>Jiji & Mau Olhado</h2>
+          </div>
+          <div class="card-back">
+            <h2>Jiji & Mau Olhado</h2>
+            <div class="anime-label">Dan da Dan</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+              <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <!-- =================================
@@ -520,48 +860,174 @@ body {
       ================================= -->
 
       <div class="personagem" data-anime="jujutsu-kaisen">
-        <img src="https://i.postimg.cc/nLwQssZR/Novo-projeto-1-EC7CA8A.png">
-        <h2>Itadori Yuuji</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/nLwQssZR/Novo-projeto-1-EC7CA8A.png" alt="Itadori Yuuji">
+            <h2>Itadori Yuuji</h2>
+          </div>
+          <div class="card-back">
+            <h2>Itadori Yuuji</h2>
+            <div class="anime-label">Jujutsu Kaisen</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>15 anos (início da história)</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Enérgico, empático e determinado.</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Combate físico e energia amaldiçoada.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="jujutsu-kaisen">
-        <img src="https://i.postimg.cc/fLmTwkb9/Novo-projeto-1-FB59169.png">
-        <h2>Hiromi Higuruma</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/fLmTwkb9/Novo-projeto-1-FB59169.png" alt="Hiromi Higuruma">
+            <h2>Hiromi Higuruma</h2>
+          </div>
+          <div class="card-back">
+            <h2>Hiromi Higuruma</h2>
+            <div class="anime-label">Jujutsu Kaisen</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>36 anos</span></div>
+              <div class="info-item"><strong>Profissão</strong><span>Advogado</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Analítico, sério e idealista.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="jujutsu-kaisen">
-        <img src="https://i.postimg.cc/sxn5jBMk/Novo-projeto-AED2C2B.png">
-        <h2>Choso</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/sxn5jBMk/Novo-projeto-AED2C2B.png" alt="Choso">
+            <h2>Choso</h2>
+          </div>
+          <div class="card-back">
+            <h2>Choso</h2>
+            <div class="anime-label">Jujutsu Kaisen</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Mais de 150 anos (nascimento como objeto amaldiçoado)</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Reservado e extremamente protetor com a família.</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Manipulação de Sangue.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="jujutsu-kaisen">
-        <img src="https://i.postimg.cc/hGG2W7pV/Novo-projeto-1-65A192E.png">
-        <h2>Satoru Gojo</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/hGG2W7pV/Novo-projeto-1-65A192E.png" alt="Satoru Gojo">
+            <h2>Satoru Gojo</h2>
+          </div>
+          <div class="card-back">
+            <h2>Satoru Gojo</h2>
+            <div class="anime-label">Jujutsu Kaisen</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>28–29 anos</span></div>
+              <div class="info-item"><strong>Profissão</strong><span>Professor e feiticeiro jujutsu</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Seis Olhos e Ilimitado.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="jujutsu-kaisen">
-        <img src="https://i.postimg.cc/DzQMnTT1/Novo-projeto-1-3272CEB.png">
-        <h2>Toji Fushiguro</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/DzQMnTT1/Novo-projeto-1-3272CEB.png" alt="Toji Fushiguro">
+            <h2>Toji Fushiguro</h2>
+          </div>
+          <div class="card-back">
+            <h2>Toji Fushiguro</h2>
+            <div class="anime-label">Jujutsu Kaisen</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Adulto</span></div>
+              <div class="info-item"><strong>Profissão</strong><span>Assassino de feiticeiros</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Restrição Celestial.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="jujutsu-kaisen">
-        <img src="https://i.postimg.cc/cHx0NhPp/Novo-projeto-1-459E052.png">
-        <h2>Ryomen Sukuna</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/cHx0NhPp/Novo-projeto-1-459E052.png" alt="Ryomen Sukuna">
+            <h2>Ryomen Sukuna</h2>
+          </div>
+          <div class="card-back">
+            <h2>Ryomen Sukuna</h2>
+            <div class="anime-label">Jujutsu Kaisen</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Mais de mil anos</span></div>
+              <div class="info-item"><strong>Título</strong><span>Rei das Maldições</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Técnicas de corte e expansão de domínio.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="jujutsu-kaisen">
-        <img src="https://i.postimg.cc/NFtTt3QM/Novo-projeto-1-CA4F8D8.png">
-        <h2>Megumi Fushiguro</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/NFtTt3QM/Novo-projeto-1-CA4F8D8.png" alt="Megumi Fushiguro">
+            <h2>Megumi Fushiguro</h2>
+          </div>
+          <div class="card-back">
+            <h2>Megumi Fushiguro</h2>
+            <div class="anime-label">Jujutsu Kaisen</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>15 anos</span></div>
+              <div class="info-item"><strong>Profissão</strong><span>Estudante e feiticeiro jujutsu</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Dez Sombras.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="jujutsu-kaisen">
-        <img src="https://i.postimg.cc/zf51npDX/Novo-projeto-1-4A8CB02.png">
-        <h2>Yuta Okkotsu</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/zf51npDX/Novo-projeto-1-4A8CB02.png" alt="Yuta Okkotsu">
+            <h2>Yuta Okkotsu</h2>
+          </div>
+          <div class="card-back">
+            <h2>Yuta Okkotsu</h2>
+            <div class="anime-label">Jujutsu Kaisen</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>17 anos (fase principal)</span></div>
+              <div class="info-item"><strong>Profissão</strong><span>Feiticeiro jujutsu</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Manipulação de energia amaldiçoada e cópia de técnicas.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="jujutsu-kaisen">
-        <img src="https://i.postimg.cc/2Sz42Ls8/Novo-projeto-12-BD02031.png">
-        <h2>Kirara Hoshi</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/2Sz42Ls8/Novo-projeto-12-BD02031.png" alt="Kirara Hoshi">
+            <h2>Kirara Hoshi</h2>
+          </div>
+          <div class="card-back">
+            <h2>Kirara Hoshi</h2>
+            <div class="anime-label">Jujutsu Kaisen</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+              <div class="info-item"><strong>Profissão</strong><span>Feiticeiro jujutsu</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Encontro Estelar.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <!-- =================================
@@ -569,33 +1035,117 @@ body {
       ================================= -->
 
       <div class="personagem" data-anime="one-piece">
-        <img src="https://i.postimg.cc/cLvqgy1s/Picsart-25-11-18-15-51-18-090.jpg">
-        <h2>Smoker</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/cLvqgy1s/Picsart-25-11-18-15-51-18-090.jpg" alt="Smoker">
+            <h2>Smoker</h2>
+          </div>
+          <div class="card-back">
+            <h2>Smoker</h2>
+            <div class="anime-label">One Piece</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>36 anos (pré-timeskip); 38 anos (pós-timeskip)</span></div>
+              <div class="info-item"><strong>Profissão</strong><span>Oficial da Marinha</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Fruta do Fumo-Fumo.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="one-piece">
-        <img src="https://i.postimg.cc/RVZN8hNL/Picsart-25-11-05-19-54-08-438.jpg">
-        <h2>Roronoa Zoro</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/RVZN8hNL/Picsart-25-11-05-19-54-08-438.jpg" alt="Roronoa Zoro">
+            <h2>Roronoa Zoro</h2>
+          </div>
+          <div class="card-back">
+            <h2>Roronoa Zoro</h2>
+            <div class="anime-label">One Piece</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>19 anos (pré-timeskip); 21 anos (pós-timeskip)</span></div>
+              <div class="info-item"><strong>Profissão</strong><span>Espadachim dos Chapéus de Palha</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Estilo de Três Espadas.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="one-piece">
-        <img src="https://i.postimg.cc/43XS6DsV/Untitled74-20251118174649.png">
-        <h2>Portgas D. Ace</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/43XS6DsV/Untitled74-20251118174649.png" alt="Portgas D. Ace">
+            <h2>Portgas D. Ace</h2>
+          </div>
+          <div class="card-back">
+            <h2>Portgas D. Ace</h2>
+            <div class="anime-label">One Piece</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>20 anos</span></div>
+              <div class="info-item"><strong>Profissão</strong><span>Pirata e comandante da segunda divisão do bando do Barba Branca</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Fruta do Fogo-Fogo.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="one-piece">
-        <img src="https://i.postimg.cc/yYbQdhyF/Untitled78-20251122023103.png">
-        <h2>Crocodile</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/yYbQdhyF/Untitled78-20251122023103.png" alt="Crocodile">
+            <h2>Crocodile</h2>
+          </div>
+          <div class="card-back">
+            <h2>Crocodile</h2>
+            <div class="anime-label">One Piece</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>46 anos (pré-timeskip); 48 anos (pós-timeskip)</span></div>
+              <div class="info-item"><strong>Profissão</strong><span>Pirata e líder da Cross Guild</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Fruta da Areia-Areia.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="one-piece">
-        <img src="https://i.postimg.cc/pXbQ10ky/Untitled77-20251122023642.png">
-        <h2>Nami</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/pXbQ10ky/Untitled77-20251122023642.png" alt="Nami">
+            <h2>Nami</h2>
+          </div>
+          <div class="card-back">
+            <h2>Nami</h2>
+            <div class="anime-label">One Piece</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>18 anos (pré-timeskip); 20 anos (pós-timeskip)</span></div>
+              <div class="info-item"><strong>Profissão</strong><span>Navegadora dos Chapéus de Palha</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Navegação e Clima-Tact.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="one-piece">
-        <img src="https://i.postimg.cc/m2zq76kx/Untitled79-20251122024447.png">
-        <h2>Sanji</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/m2zq76kx/Untitled79-20251122024447.png" alt="Sanji">
+            <h2>Sanji</h2>
+          </div>
+          <div class="card-back">
+            <h2>Sanji</h2>
+            <div class="anime-label">One Piece</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>19 anos (pré-timeskip); 21 anos (pós-timeskip)</span></div>
+              <div class="info-item"><strong>Profissão</strong><span>Cozinheiro dos Chapéus de Palha</span></div>
+              <div class="info-item"><strong>Habilidade</strong><span>Estilo de combate Black Leg.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <!-- =================================
@@ -603,83 +1153,158 @@ body {
       ================================= -->
 
       <div class="personagem" data-anime="alien-stage">
-        <img src="https://i.postimg.cc/jq45Sn7T/Novo-projeto-12-E919FA6.png">
-        <h2>Ivan</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/jq45Sn7T/Novo-projeto-12-E919FA6.png" alt="Ivan">
+            <h2>Ivan</h2>
+          </div>
+          <div class="card-back">
+            <h2>Ivan</h2>
+            <div class="anime-label">Alien Stage</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não especificada oficialmente</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Reservado, inteligente e emocionalmente complexo.</span></div>
+              <div class="info-item"><strong>Característica</strong><span>Relação intensa com Till.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="alien-stage">
-        <img src="https://i.postimg.cc/MTgMSCcC/Novo-projeto-12-67EB3BA.png">
-        <h2>Sua</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/MTgMSCcC/Novo-projeto-12-67EB3BA.png" alt="Sua">
+            <h2>Sua</h2>
+          </div>
+          <div class="card-back">
+            <h2>Sua</h2>
+            <div class="anime-label">Alien Stage</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não especificada oficialmente</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Delicada, reservada e expressiva.</span></div>
+              <div class="info-item"><strong>Característica</strong><span>Relação próxima com Mizi.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <div class="personagem" data-anime="alien-stage">
-        <img src="https://i.postimg.cc/L5HdnXZk/Novo-projeto-12-9515CC7.png">
-        <h2>Luka</h2>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://i.postimg.cc/L5HdnXZk/Novo-projeto-12-9515CC7.png" alt="Luka">
+            <h2>Luka</h2>
+          </div>
+          <div class="card-back">
+            <h2>Luka</h2>
+            <div class="anime-label">Alien Stage</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não especificada oficialmente</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Carismático, manipulador e estratégico.</span></div>
+              <div class="info-item"><strong>Característica</strong><span>Competidor de Alien Stage.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
+        </div>
       </div>
 
       <!-- TILL -->
 
       <div class="personagem slideshow" data-anime="alien-stage">
+        <div class="card-inner">
 
-        <div
-          class="slideshow-frame"
-          data-images="
-            https://i.postimg.cc/13TrtjNr/Novo-projeto-12-508B146.png|
-            https://i.postimg.cc/X7L7WrzF/Novo-projeto-12-4235F20.png
-          "
-        >
+          <div class="card-front">
 
-          <img
-            src="https://i.postimg.cc/13TrtjNr/Novo-projeto-12-508B146.png"
-            class="is-visible"
-            alt="Till"
-          >
+            <div
+              class="slideshow-frame"
+              data-images="
+                https://i.postimg.cc/13TrtjNr/Novo-projeto-12-508B146.png|
+                https://i.postimg.cc/X7L7WrzF/Novo-projeto-12-4235F20.png
+              "
+            >
 
-          <img
-            src="https://i.postimg.cc/X7L7WrzF/Novo-projeto-12-4235F20.png"
-            class="is-hidden"
-            alt="Till"
-          >
+              <img
+                src="https://i.postimg.cc/13TrtjNr/Novo-projeto-12-508B146.png"
+                class="is-visible"
+                alt="Till"
+              >
+
+              <img
+                src="https://i.postimg.cc/X7L7WrzF/Novo-projeto-12-4235F20.png"
+                class="is-hidden"
+                alt="Till"
+              >
+
+            </div>
+
+            <h2>Till</h2>
+
+          </div>
+
+          <div class="card-back">
+            <h2>Till</h2>
+            <div class="anime-label">Alien Stage</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não especificada oficialmente</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Rebelde, impulsivo e apaixonado por música.</span></div>
+              <div class="info-item"><strong>Característica</strong><span>Competidor de Alien Stage.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
 
         </div>
-
-        <h2>Till</h2>
-
       </div>
 
       <!-- MIZI -->
 
       <div class="personagem slideshow" data-anime="alien-stage">
+        <div class="card-inner">
 
-        <div
-          class="slideshow-frame"
-          data-images="
-            https://i.postimg.cc/MZFGbWPG/Novo-projeto-12-314E4C2.png|
-            https://i.postimg.cc/Vkb7PC75/Novo-projeto-12-F672F72.png|
-            https://i.postimg.cc/8ktXRDJd/Novo-projeto-12-CFD9F20.png
-          "
-        >
+          <div class="card-front">
 
-          <img
-            src="https://i.postimg.cc/Hx6z9shf/Novo-projeto-12-8090363.png"
-            class="is-visible"
-            alt="Mizi"
-          >
+            <div
+              class="slideshow-frame"
+              data-images="
+                https://i.postimg.cc/MZFGbWPG/Novo-projeto-12-314E4C2.png|
+                https://i.postimg.cc/Vkb7PC75/Novo-projeto-12-F672F72.png|
+                https://i.postimg.cc/8ktXRDJd/Novo-projeto-12-CFD9F20.png
+              "
+            >
 
-          <img
-            src="https://i.postimg.cc/Vkb7PC75/Novo-projeto-12-F672F72.png"
-            class="is-hidden"
-            alt="Mizi"
-          >
+              <img
+                src="https://i.postimg.cc/Hx6z9shf/Novo-projeto-12-8090363.png"
+                class="is-visible"
+                alt="Mizi"
+              >
+
+              <img
+                src="https://i.postimg.cc/Vkb7PC75/Novo-projeto-12-F672F72.png"
+                class="is-hidden"
+                alt="Mizi"
+              >
+
+            </div>
+
+            <h2>Mizi</h2>
+
+          </div>
+
+          <div class="card-back">
+            <h2>Mizi</h2>
+            <div class="anime-label">Alien Stage</div>
+            <div class="card-info">
+              <div class="info-item"><strong>Idade</strong><span>Não especificada oficialmente</span></div>
+              <div class="info-item"><strong>Personalidade</strong><span>Extrovertida, afetuosa e determinada.</span></div>
+              <div class="info-item"><strong>Característica</strong><span>Competidora de Alien Stage.</span></div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
 
         </div>
-
-        <h2>Mizi</h2>
-
       </div>
 
     </div>
-
   </div>
 
   <button class="carousel-btn next" id="nextBtn" aria-label="Próximos personagens">
@@ -703,13 +1328,55 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const gallery = document.getElementById('main-gallery');
-
   const galleryWrap = document.getElementById('galleryWrap');
 
   const prevBtn = document.getElementById('prevBtn');
-
   const nextBtn = document.getElementById('nextBtn');
 
+  /* =================================
+     VIRAR OS CARDS
+  ================================= */
+
+  personagens.forEach(card => {
+
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-pressed', 'false');
+
+    function flipCard() {
+
+      card.classList.toggle('flipped');
+
+      const isFlipped = card.classList.contains('flipped');
+
+      card.setAttribute(
+        'aria-pressed',
+        String(isFlipped)
+      );
+
+    }
+
+    card.addEventListener('click', (event) => {
+
+      /* Evita que um clique no card interfira
+         com a navegação externa. */
+
+      flipCard();
+
+    });
+
+    card.addEventListener('keydown', (event) => {
+
+      if (event.key === 'Enter' || event.key === ' ') {
+
+        event.preventDefault();
+        flipCard();
+
+      }
+
+    });
+
+  });
 
   /* =================================
      CONFIGURAÇÃO DO CARROSSEL
@@ -729,7 +1396,6 @@ document.addEventListener('DOMContentLoaded', () => {
     )
   );
 
-
   function getVisibleCards() {
 
     return personagens.filter(card =>
@@ -737,7 +1403,6 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
   }
-
 
   /* =================================
      POSIÇÃO CENTRAL DOS CARDS
@@ -753,7 +1418,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-
   function getMaxScroll() {
 
     return Math.max(
@@ -764,13 +1428,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-
   function clamp(value, min, max) {
 
     return Math.max(min, Math.min(max, value));
 
   }
-
 
   /* =================================
      DESTAQUE DOS CARDS LATERAIS
@@ -801,11 +1463,6 @@ document.addEventListener('DOMContentLoaded', () => {
         1
       );
 
-      /*
-        Central: 100%
-        Laterais: aproximadamente 94%
-      */
-
       const scale =
         1 - normalized * 0.06;
 
@@ -822,7 +1479,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
   }
-
 
   /* =================================
      BOTÕES
@@ -849,7 +1505,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-
   /* =================================
      MOTOR DE ANIMAÇÃO SUAVE
   ================================= */
@@ -862,13 +1517,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-
   function animateToPosition(destination) {
-
-    /*
-      Interrompe apenas a animação anterior.
-      A posição visual atual é preservada.
-    */
 
     if (animationFrame !== null) {
 
@@ -892,11 +1541,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     }
 
-    /*
-      Duração ajustada à distância.
-      Movimentos maiores ganham mais tempo.
-    */
-
     const duration = clamp(
       480 + Math.abs(distance) * 0.18,
       480,
@@ -904,7 +1548,6 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
     let startTime = null;
-
 
     function frame(timestamp) {
 
@@ -952,7 +1595,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-
   /* =================================
      NAVEGAÇÃO DO CARROSSEL
   ================================= */
@@ -964,14 +1606,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const cards = getVisibleCards();
 
     if (!cards.length) return;
-
-    /*
-      Usa o índice de destino, não o índice
-      visual atual.
-
-      Assim, cliques rápidos são acumulados
-      corretamente sem perder comandos.
-    */
 
     if (direction === 'next') {
 
@@ -1003,20 +1637,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-
   nextBtn.addEventListener('click', () => {
-
     moveCarousel('next');
-
   });
-
 
   prevBtn.addEventListener('click', () => {
-
     moveCarousel('prev');
-
   });
-
 
   /* =================================
      INTERAÇÃO MANUAL
@@ -1038,7 +1665,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   });
 
-
   galleryWrap.addEventListener('pointerup', () => {
 
     manualScrolling = false;
@@ -1047,7 +1673,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   });
 
-
   galleryWrap.addEventListener('pointercancel', () => {
 
     manualScrolling = false;
@@ -1055,7 +1680,6 @@ document.addEventListener('DOMContentLoaded', () => {
     syncIndexWithScroll();
 
   });
-
 
   function syncIndexWithScroll() {
 
@@ -1104,19 +1728,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-
   galleryWrap.addEventListener('scroll', () => {
 
     updateCardScales();
 
     if (manualScrolling) {
-
       updateButtons();
-
     }
 
   });
-
 
   /* =================================
      FILTROS
@@ -1147,7 +1767,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-
   /* =================================
      ANIMAÇÃO EM CASCATA
   ================================= */
@@ -1174,7 +1793,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-
   /* =================================
      TROCA DE FILTROS
   ================================= */
@@ -1189,10 +1807,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     currentFilter = filter;
 
-    /*
-      Cancela qualquer movimento anterior.
-    */
-
     if (animationFrame !== null) {
 
       cancelAnimationFrame(animationFrame);
@@ -1202,16 +1816,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     gallery.style.opacity = '0';
-
     gallery.style.transform = 'translateY(12px)';
 
     setTimeout(() => {
 
       applyFilter(filter);
-
-      /*
-        Reinicia a posição do carrossel.
-      */
 
       galleryWrap.scrollLeft = 0;
 
@@ -1224,7 +1833,6 @@ document.addEventListener('DOMContentLoaded', () => {
       gallery.offsetHeight;
 
       gallery.style.opacity = '1';
-
       gallery.style.transform = 'translateY(0)';
 
       setTimeout(() => {
@@ -1240,7 +1848,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 250);
 
   }
-
 
   buttons.forEach(btn => {
 
@@ -1259,7 +1866,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
   });
-
 
   /* =================================
      SLIDESHOW COM CROSSFADE
@@ -1283,7 +1889,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let visibleLayer = 0;
 
     let changing = false;
-
 
     async function changeImage() {
 
@@ -1313,7 +1918,6 @@ document.addEventListener('DOMContentLoaded', () => {
           await new Promise((resolve, reject) => {
 
             incoming.onload = resolve;
-
             incoming.onerror = reject;
 
           });
@@ -1321,11 +1925,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         incoming.classList.remove('is-hidden');
-
         incoming.classList.add('is-visible');
 
         outgoing.classList.remove('is-visible');
-
         outgoing.classList.add('is-hidden');
 
         currentIndex = nextIndex;
@@ -1347,11 +1949,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     }
 
-
     setInterval(changeImage, 5000);
 
   });
-
 
   /* =================================
      INICIALIZAÇÃO
@@ -1362,7 +1962,6 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCardScales();
 
   updateButtons();
-
 
   /* =================================
      REDIMENSIONAMENTO
