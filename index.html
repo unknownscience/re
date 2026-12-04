@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -56,8 +57,6 @@ body {
     var(--bg);
 }
 
-/* Textura delicada do fundo */
-
 body::before {
   content: "";
   position: fixed;
@@ -70,8 +69,6 @@ body::before {
   background-size: 5px 5px;
   mask-image: linear-gradient(to bottom, black, transparent 90%);
 }
-
-/* Luz ambiente */
 
 body::after {
   content: "";
@@ -146,12 +143,7 @@ button {
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -2px;
-  background: linear-gradient(
-    115deg,
-    #fff 10%,
-    #e5dcff 45%,
-    #a994d6 100%
-  );
+  background: linear-gradient(115deg, #fff 10%, #e5dcff 45%, #a994d6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -401,8 +393,9 @@ button {
 
 .personagem {
   flex: 0 0 auto;
-  width: 252px;
-  height: 450px;
+  width: 320px;
+  aspect-ratio: 16 / 9;
+  height: auto;
   position: relative;
   perspective: 1400px;
   cursor: pointer;
@@ -462,11 +455,9 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 12px;
+  padding: 9px;
   z-index: 1;
 }
-
-/* Reflexo de vidro */
 
 .card-front::before,
 .card-back::before {
@@ -496,7 +487,8 @@ button {
 .card-image-area {
   position: relative;
   width: 100%;
-  height: 382px;
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -531,7 +523,7 @@ button {
 
 .card-front h2 {
   width: 100%;
-  min-height: 35px;
+  min-height: 25px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -614,27 +606,21 @@ button {
   z-index: 0;
 }
 
-/* Cabeçalho do verso */
-
 .back-header {
   position: relative;
   z-index: 1;
   flex-shrink: 0;
-  padding: 24px 21px 15px;
+  padding: 13px 17px 9px;
   border-bottom: 1px solid rgba(255,255,255,.075);
-  background: linear-gradient(
-    180deg,
-    rgba(255,255,255,.045),
-    transparent
-  );
+  background: linear-gradient(180deg, rgba(255,255,255,.045), transparent);
 }
 
 .card-back h2 {
   color: #f6f1ff;
   font-family: 'Manrope', sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.08rem;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.2;
   letter-spacing: -.5px;
   overflow-wrap: anywhere;
 }
@@ -643,9 +629,9 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  margin-top: 9px;
+  margin-top: 5px;
   color: var(--accent);
-  font-size: .64rem;
+  font-size: .58rem;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -669,9 +655,10 @@ button {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 7px 21px 14px;
+  padding: 3px 17px 8px;
   scrollbar-width: thin;
   scrollbar-color: rgba(190,170,240,.35) transparent;
+  -webkit-overflow-scrolling: touch;
 }
 
 .back-scroll::-webkit-scrollbar {
@@ -683,14 +670,12 @@ button {
   border-radius: 20px;
 }
 
-/* Informações */
-
 .card-info {
   width: 100%;
 }
 
 .info-item {
-  padding: 13px 0;
+  padding: 7px 0;
   border-bottom: 1px solid rgba(255,255,255,.075);
 }
 
@@ -702,12 +687,12 @@ button {
   display: flex;
   align-items: center;
   gap: 7px;
-  margin-bottom: 6px;
+  margin-bottom: 3px;
   color: #bba8e8;
   font-family: 'Manrope', sans-serif;
-  font-size: .66rem;
+  font-size: .59rem;
   font-weight: 800;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 
@@ -723,12 +708,10 @@ button {
 .info-item span {
   display: block;
   color: #d3cedd;
-  font-size: .79rem;
-  line-height: 1.65;
+  font-size: .70rem;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
-
-/* Rodapé do verso */
 
 .card-hint {
   flex-shrink: 0;
@@ -738,11 +721,11 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 39px;
+  min-height: 25px;
   border-top: 1px solid rgba(255,255,255,.07);
   background: rgba(0,0,0,.14);
   color: #91879f;
-  font-size: .58rem;
+  font-size: .52rem;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -975,28 +958,29 @@ button {
   }
 
   .personagem {
-    width: 238px;
-    height: 430px;
-  }
-
-  .card-image-area {
-    height: 362px;
+    width: 290px;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .card-back h2 {
-    font-size: 1.14rem;
+    font-size: 1rem;
   }
 
   .back-header {
-    padding: 21px 18px 13px;
+    padding: 11px 14px 7px;
   }
 
   .back-scroll {
-    padding: 6px 18px 12px;
+    padding: 3px 14px 7px;
   }
 
   .info-item {
-    padding: 12px 0;
+    padding: 6px 0;
+  }
+
+  .info-item span {
+    font-size: .68rem;
   }
 
   .carousel-btn {
@@ -1017,12 +1001,9 @@ button {
 @media (max-width: 380px) {
 
   .personagem {
-    width: 218px;
-    height: 415px;
-  }
-
-  .card-image-area {
-    height: 347px;
+    width: 265px;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .gallery-personagens {
@@ -1054,10 +1035,6 @@ button {
 
 <body>
 
-<!-- =========================================
-     CABEÇALHO
-========================================= -->
-
 <header class="archive-header">
 
   <div class="header-eyebrow">
@@ -1073,10 +1050,6 @@ button {
   </p>
 
 </header>
-
-<!-- =========================================
-     PESQUISA
-========================================= -->
 
 <div class="search-area">
 
@@ -1105,10 +1078,6 @@ button {
 
 </div>
 
-<!-- =========================================
-     FILTROS
-========================================= -->
-
 <section class="filters-section">
 
   <div class="filters-caption">Explorar por universo</div>
@@ -1129,10 +1098,6 @@ button {
 
 </section>
 
-<!-- =========================================
-     CONTADOR
-========================================= -->
-
 <div class="gallery-meta">
 
   <div class="result-label">
@@ -1148,10 +1113,6 @@ button {
 <div class="progress-track">
   <div class="progress-fill" id="progressFill"></div>
 </div>
-
-<!-- =========================================
-     GALERIA
-========================================= -->
 
 <main class="gallery-container">
 
@@ -1173,9 +1134,7 @@ button {
         <span>Tente pesquisar outro nome ou universo.</span>
       </div>
 
-      <!-- =====================================
-           DAN DA DAN
-      ====================================== -->
+      <!-- DAN DA DAN -->
 
       <div class="personagem" data-anime="dan-da-dan" data-name="Momo Ayase">
         <div class="card-inner">
@@ -1503,9 +1462,7 @@ button {
         </div>
       </div>
 
-      <!-- =====================================
-           JUJUTSU KAISEN
-      ====================================== -->
+      <!-- JUJUTSU KAISEN -->
 
       <div class="personagem" data-anime="jujutsu-kaisen" data-name="Itadori Yuuji">
         <div class="card-inner">
@@ -1732,9 +1689,7 @@ button {
         </div>
       </div>
 
-      <!-- =====================================
-           ONE PIECE
-      ====================================== -->
+      <!-- ONE PIECE -->
 
       <div class="personagem" data-anime="one-piece" data-name="Smoker">
         <div class="card-inner">
@@ -1886,9 +1841,7 @@ button {
         </div>
       </div>
 
-      <!-- =====================================
-           ALIEN STAGE
-      ====================================== -->
+      <!-- ALIEN STAGE -->
 
       <div class="personagem" data-anime="alien-stage" data-name="Ivan">
         <div class="card-inner">
@@ -2071,10 +2024,6 @@ button {
 
 </main>
 
-<!-- =========================================
-     JAVASCRIPT
-========================================= -->
-
 <script>
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -2111,10 +2060,6 @@ document.addEventListener('DOMContentLoaded', () => {
     '(prefers-reduced-motion: reduce)'
   ).matches;
 
-  /* =========================================
-     NORMALIZAÇÃO DA PESQUISA
-  ========================================= */
-
   function normalizeText(text) {
     return text
       .toLocaleLowerCase('pt-BR')
@@ -2123,17 +2068,9 @@ document.addEventListener('DOMContentLoaded', () => {
       .trim();
   }
 
-  /* =========================================
-     CARDS VISÍVEIS
-  ========================================= */
-
   function getVisibleCards() {
     return cards.filter(card => !card.classList.contains('hidden'));
   }
-
-  /* =========================================
-     PESQUISA + FILTROS
-  ========================================= */
 
   function applyFilters(animate = false) {
 
@@ -2204,10 +2141,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-  /* =========================================
-     TROCA DE FILTROS
-  ========================================= */
-
   filterButtons.forEach(button => {
 
     button.addEventListener('click', () => {
@@ -2251,10 +2184,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   });
 
-  /* =========================================
-     CAMPO DE PESQUISA
-  ========================================= */
-
   searchInput.addEventListener('input', () => {
 
     clearSearch.classList.toggle(
@@ -2279,7 +2208,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* =========================================
-     VIRAR OS CARDS
+     VIRAR OS CARDS — AJUSTADO
   ========================================= */
 
   cards.forEach(card => {
@@ -2292,7 +2221,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     card.setAttribute(
       'aria-label',
-      `Virar card de ${name}`
+      `Ver informações de ${name}`
     );
 
     function flipCard() {
@@ -2315,18 +2244,59 @@ document.addEventListener('DOMContentLoaded', () => {
     card.addEventListener('click', event => {
 
       /*
-        Se o usuário estiver selecionando ou rolando
-        o conteúdo do verso, não virar o card.
+        O verso continua permitindo rolagem.
+        Um toque simples no conteúdo não bloqueia
+        mais a possibilidade de voltar ao card.
       */
 
-      if (
-        event.target.closest('.back-scroll') &&
-        card.classList.contains('flipped')
-      ) {
+      const backScroll = event.target.closest('.back-scroll');
+
+      if (backScroll && card.classList.contains('flipped')) {
+
+        /*
+          Não vira se o usuário estiver selecionando texto.
+          A rolagem por toque também continua funcionando.
+        */
+
+        if (window.getSelection()?.toString()) {
+          return;
+        }
+
+        /*
+          O toque no conteúdo pode ser usado para rolar.
+          Para voltar, toque no cabeçalho ou no rodapé
+          do verso, ou em outra área fora da rolagem.
+        */
+
         return;
+
       }
 
       flipCard();
+
+    });
+
+    /*
+      O cabeçalho e o rodapé do verso são áreas
+      de toque para retornar à imagem.
+    */
+
+    const backHeader = card.querySelector('.back-header');
+    const backHint = card.querySelector('.card-hint');
+
+    [backHeader, backHint].forEach(area => {
+
+      if (!area) return;
+
+      area.addEventListener('click', event => {
+
+        event.stopPropagation();
+
+        if (card.classList.contains('flipped')) {
+          flipCard();
+        }
+
+      });
 
     });
 
@@ -2351,10 +2321,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   });
 
-  /* =========================================
-     POSICIONAMENTO DOS CARDS
-  ========================================= */
-
   function getCardPosition(card) {
 
     const center =
@@ -2378,10 +2344,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return Math.max(min, Math.min(max, value));
 
   }
-
-  /* =========================================
-     ESCALA E DESTAQUE CENTRAL
-  ========================================= */
 
   function updateCardScales() {
 
@@ -2426,10 +2388,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-  /* =========================================
-     CONTADOR E PROGRESSO
-  ========================================= */
-
   function updatePosition() {
 
     const visibleCards = getVisibleCards();
@@ -2462,10 +2420,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-  /* =========================================
-     BOTÕES DE NAVEGAÇÃO
-  ========================================= */
-
   function updateButtons() {
 
     const visibleCards = getVisibleCards();
@@ -2486,10 +2440,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updatePosition();
 
   }
-
-  /* =========================================
-     MOTOR DE ANIMAÇÃO
-  ========================================= */
 
   function stopAnimation() {
 
@@ -2578,10 +2528,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-  /* =========================================
-     MOVIMENTAR CARROSSEL
-  ========================================= */
-
   function moveCarousel(direction) {
 
     if (filterChanging) return;
@@ -2628,10 +2574,6 @@ document.addEventListener('DOMContentLoaded', () => {
     moveCarousel('prev');
   });
 
-  /* =========================================
-     NAVEGAÇÃO PELO TECLADO
-  ========================================= */
-
   document.addEventListener('keydown', event => {
 
     if (
@@ -2650,10 +2592,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
   });
-
-  /* =========================================
-     ROLAGEM MANUAL / TOUCH
-  ========================================= */
 
   galleryWrap.addEventListener('pointerdown', () => {
 
@@ -2754,11 +2692,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentIndex = 0;
     let visibleLayer = 0;
     let changing = false;
-
-    /*
-      A primeira imagem exibida sempre corresponde
-      à primeira URL do conjunto de imagens.
-    */
 
     layers[0].src = images[0];
 
