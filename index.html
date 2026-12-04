@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -33,9 +34,7 @@
   --ease: cubic-bezier(.22,.68,0,1);
 }
 
-*,
-*::before,
-*::after {
+- {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -389,7 +388,7 @@ button {
 }
 
 /* =========================================
-   07 — CARD DA GALERIA (FRENTE APENAS)
+   07 — CARD 3D
 ========================================= */
 
 .personagem {
@@ -398,6 +397,7 @@ button {
   aspect-ratio: 16 / 9;
   height: auto;
   position: relative;
+  perspective: 1400px;
   cursor: pointer;
   scroll-snap-align: center;
   transform-origin: center center;
@@ -406,14 +406,31 @@ button {
     transform .5s var(--ease),
     filter .4s ease;
   -webkit-tap-highlight-color: transparent;
-  border-radius: var(--radius);
 }
 
 .personagem.hidden {
   display: none !important;
 }
 
-.card-front {
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .85s cubic-bezier(.2,.75,.2,1);
+}
+
+.personagem.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+
+/* =========================================
+   08 — FRENTE E VERSO
+========================================= */
+
+.card-front,
+.card-back {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -421,6 +438,8 @@ button {
   overflow: hidden;
   border-radius: var(--radius);
   border: 1px solid rgba(255,255,255,.12);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   background:
     linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.018)),
     #121019;
@@ -430,21 +449,29 @@ button {
   transition:
     border-color .4s ease,
     box-shadow .4s ease;
+}
+
+.card-front {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-end;
   padding: 0;
+  position: absolute;
   z-index: 1;
 }
 
-.card-front::before {
+.card-front::before,
+.card-back::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
   z-index: 3;
+}
+
+.card-front::before {
   background:
     linear-gradient(
       180deg,
@@ -462,7 +489,7 @@ button {
 }
 
 /* =========================================
-   08 — IMAGENS DOS PERSONAGENS
+   09 — IMAGENS DOS PERSONAGENS
 ========================================= */
 
 .card-image-area {
@@ -535,7 +562,7 @@ button {
 }
 
 /* =========================================
-   09 — SLIDESHOW
+   10 — SLIDESHOW
 ========================================= */
 
 .slideshow-frame {
@@ -572,121 +599,64 @@ button {
   opacity: 0;
 }
 
+
 /* =========================================
-   10 — MODAL VERTICAL (NOVO CARD GRANDE)
+   11 — VERSO DO CARD
 ========================================= */
 
-.character-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(7, 6, 11, 0.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s var(--ease);
-}
-
-.character-modal-overlay.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.character-modal {
-  position: relative;
-  width: min(100%, 820px);
-  max-height: 90vh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: linear-gradient(160deg, #1c1926, #100e16 75%);
-  border: 1px solid rgba(202,181,255,.3);
-  border-radius: 28px;
-  box-shadow: 0 25px 60px rgba(0,0,0,.65), 0 0 35px rgba(161,132,220,.12);
-  overflow: hidden;
-  transform: translateY(20px) scale(0.97);
-  transition: transform 0.4s var(--ease);
-}
-
-.character-modal-overlay.active .character-modal {
-  transform: translateY(0) scale(1);
-}
-
-.modal-close-btn {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 10;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.15);
-  background: rgba(25,21,34,.8);
-  color: var(--text);
-  font-size: 1.2rem;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: background 0.25s ease, transform 0.25s ease;
-}
-
-.modal-close-btn:hover {
-  background: var(--accent);
-  color: #17121f;
-  transform: scale(1.08);
-}
-
-/* Coluna Esquerda: Informações Gerais */
-.modal-info-column {
+.card-back {
+  transform: rotateY(180deg);
   display: flex;
   flex-direction: column;
-  padding: 32px 24px 32px 32px;
-  overflow-y: auto;
-  max-height: 90vh;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(190,170,240,.35) transparent;
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(161,132,220,.17), transparent 65%),
+    linear-gradient(160deg, #1c1926, #100e16 75%);
+  border-color: rgba(196,174,255,.22);
 }
 
-.modal-info-column::-webkit-scrollbar {
-  width: 4px;
+.card-back::before {
+  inset: 8px;
+  border: 1px solid rgba(255,255,255,.065);
+  border-radius: 15px;
+  z-index: 0;
 }
 
-.modal-info-column::-webkit-scrollbar-thumb {
-  background: rgba(190,170,240,.35);
-  border-radius: 20px;
+.back-header {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  padding: 13px 17px 9px;
+  border-bottom: 1px solid rgba(255,255,255,.075);
+  background: linear-gradient(180deg, rgba(255,255,255,.045), transparent);
 }
 
-.modal-header-info {
-  margin-bottom: 20px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid rgba(255,255,255,.1);
-}
-
-.modal-header-info h2 {
+.card-back h2 {
   color: #f6f1ff;
   font-family: 'Manrope', sans-serif;
-  font-size: 1.6rem;
+  font-size: 1.08rem;
   font-weight: 800;
+  line-height: 1.2;
   letter-spacing: -.5px;
-  margin-bottom: 6px;
+  overflow-wrap: anywhere;
 }
 
-.modal-anime-label {
+.anime-label {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  margin-top: 5px;
   color: var(--accent);
-  font-size: .65rem;
+  font-size: .58rem;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-.modal-anime-label::before {
+.anime-label::before {
   content: "";
   width: 5px;
   height: 5px;
@@ -695,26 +665,57 @@ button {
   box-shadow: 0 0 9px var(--accent);
 }
 
-.modal-info-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+/* Área que rola */
+
+.back-scroll {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px 17px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(190,170,240,.35) transparent;
+  -webkit-overflow-scrolling: touch;
 }
 
-.modal-info-item strong {
+.back-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.back-scroll::-webkit-scrollbar-thumb {
+  background: rgba(190,170,240,.35);
+  border-radius: 20px;
+}
+
+.card-info {
+  width: 100%;
+}
+
+.info-item {
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255,255,255,.075);
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item strong {
   display: flex;
   align-items: center;
   gap: 7px;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   color: #bba8e8;
   font-family: 'Manrope', sans-serif;
-  font-size: .62rem;
+  font-size: .59rem;
   font-weight: 800;
   letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 
-.modal-info-item strong::before {
+.info-item strong::before {
   content: "";
   width: 4px;
   height: 4px;
@@ -723,44 +724,47 @@ button {
   opacity: .85;
 }
 
-.modal-info-item span {
+.info-item span {
   display: block;
   color: #d3cedd;
-  font-size: .78rem;
-  line-height: 1.5;
+  font-size: .70rem;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
-/* Coluna Direita: Imagem Vertical 9:16 */
-.modal-image-column {
+.card-hint {
+  flex-shrink: 0;
   position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 480px;
-  background: #0d0c13;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  gap: 8px;
+  min-height: 25px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  background: rgba(0,0,0,.14);
+  color: #91879f;
+  font-size: .52rem;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
 
-.modal-image-column img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
+.card-hint::before {
+  content: "↻";
+  color: var(--accent);
+  font-size: .9rem;
 }
 
 /* =========================================
-   11 — ESTADO ATIVO DO CARD
+   12 — ESTADO ATIVO
 ========================================= */
 
 .personagem.active-card {
   filter: brightness(1.07);
 }
 
-.personagem.active-card .card-front {
+.personagem.active-card .card-front,
+.personagem.active-card .card-back {
   border-color: rgba(202,181,255,.38);
   box-shadow:
     0 20px 50px rgba(0,0,0,.48),
@@ -779,7 +783,7 @@ button {
 }
 
 /* =========================================
-   12 — BOTÕES DO CARROSSEL
+   13 — BOTÕES DO CARROSSEL
 ========================================= */
 
 .carousel-btn {
@@ -833,7 +837,7 @@ button {
 }
 
 /* =========================================
-   13 — PROGRESSO
+   14 — PROGRESSO
 ========================================= */
 
 .progress-track {
@@ -855,7 +859,7 @@ button {
 }
 
 /* =========================================
-   14 — ESTADO VAZIO
+   15 — ESTADO VAZIO
 ========================================= */
 
 .empty-state {
@@ -891,7 +895,7 @@ button {
 }
 
 /* =========================================
-   15 — ANIMAÇÕES
+   16 — ANIMAÇÕES
 ========================================= */
 
 @keyframes headerReveal {
@@ -916,24 +920,20 @@ button {
   }
 }
 
-/* =========================================
-   16 — RESPONSIVIDADE
-========================================= */
-
-@media (max-width: 768px) {
-  .character-modal {
-    grid-template-columns: 1fr;
-    max-height: 95vh;
-    overflow-y: auto;
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(.97);
   }
-  .modal-image-column {
-    min-height: 360px;
-  }
-  .modal-info-column {
-    max-height: none;
-    padding: 24px 20px;
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(var(--card-scale, 1));
   }
 }
+
+/* =========================================
+   17 — RESPONSIVIDADE
+========================================= */
 
 @media (max-width: 700px) {
 
@@ -982,6 +982,26 @@ button {
     aspect-ratio: 16 / 9;
   }
 
+  .card-back h2 {
+    font-size: 1rem;
+  }
+
+  .back-header {
+    padding: 11px 14px 7px;
+  }
+
+  .back-scroll {
+    padding: 3px 14px 7px;
+  }
+
+  .info-item {
+    padding: 6px 0;
+  }
+
+  .info-item span {
+    font-size: .68rem;
+  }
+
   .carousel-btn {
     width: 36px;
     height: 36px;
@@ -1015,7 +1035,7 @@ button {
 }
 
 /* =========================================
-   17 — ACESSIBILIDADE
+   18 — ACESSIBILIDADE
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1136,319 +1156,219 @@ button {
       <!-- DAN DA DAN -->
 
       <div class="personagem" data-anime="dan-da-dan" data-name="Momo Ayase">
-        <div class="card-front">
-          <div class="card-image-area">
-            <img src="https://i.postimg.cc/cH5XT4Wy/Novo-projeto-1-3DCFF9F.png" alt="Momo Ayase">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-image-area">
+              <img src="https://i.postimg.cc/cH5XT4Wy/Novo-projeto-1-3DCFF9F.png" alt="Momo Ayase">
+            </div>
+            <h2>Momo Ayase</h2>
           </div>
-          <h2>Momo Ayase</h2>
+          <div class="card-back">
+            <div class="back-header">
+              <h2>Momo Ayase</h2>
+              <div class="anime-label">Dan da Dan</div>
+            </div>
+            <div class="back-scroll">
+              <div class="card-info">
+                <div class="info-item"><strong>Idade</strong><span>16 anos</span></div>
+                <div class="info-item"><strong>Personalidade</strong><span>Extrovertida, corajosa, impulsiva, teimosa, sincera e protetora. Tem pavio curto, mas também um lado carinhoso e romântico.</span></div>
+                <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+                <div class="info-item"><strong>Habilidade</strong><span>Psicocinese, permitindo mover objetos, criar barreiras e manipular energia com seus poderes mentais.</span></div>
+              </div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
         </div>
       </div>
 
       <div class="personagem" data-anime="dan-da-dan" data-name="Jin Enjoji">
-        <div class="card-front">
-          <div class="card-image-area">
-            <img src="https://i.postimg.cc/6pwLrGRN/Novo-projeto-1-087F9D8.png" alt="Jin Enjoji">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-image-area">
+              <img src="https://i.postimg.cc/6pwLrGRN/Novo-projeto-1-087F9D8.png" alt="Jin Enjoji">
+            </div>
+            <h2>Jin Enjoji</h2>
           </div>
-          <h2>Jin Enjoji</h2>
+          <div class="card-back">
+            <div class="back-header">
+              <h2>Jin Enjoji</h2>
+              <div class="anime-label">Dan da Dan</div>
+            </div>
+            <div class="back-scroll">
+              <div class="card-info">
+                <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+                <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+                <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+              </div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
         </div>
       </div>
 
       <div class="personagem hidden" data-anime="dan-da-dan" data-name="Enenra" data-initial-hidden="true">
-        <div class="card-front">
-          <div class="card-image-area">
-            <img src="https://i.postimg.cc/3NwkjZcR/Picsart-25-11-03-00-36-00-583.jpg" alt="Enenra">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-image-area">
+              <img src="https://i.postimg.cc/3NwkjZcR/Picsart-25-11-03-00-36-00-583.jpg" alt="Enenra">
+            </div>
+            <h2>Enenra</h2>
           </div>
-          <h2>Enenra</h2>
+          <div class="card-back">
+            <div class="back-header">
+              <h2>Enenra</h2>
+              <div class="anime-label">Dan da Dan</div>
+            </div>
+            <div class="back-scroll">
+              <div class="card-info">
+                <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+                <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+                <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+              </div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
         </div>
       </div>
 
       <div class="personagem" data-anime="dan-da-dan" data-name="Evil Eye">
-        <div class="card-front">
-          <div class="card-image-area">
-            <img src="https://i.postimg.cc/LsCcdDTN/Novo-projeto-1-88CB04B.png" alt="Evil Eye">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-image-area">
+              <img src="https://i.postimg.cc/LsCcdDTN/Novo-projeto-1-88CB04B.png" alt="Evil Eye">
+            </div>
+            <h2>Evil Eye</h2>
           </div>
-          <h2>Evil Eye</h2>
+          <div class="card-back">
+            <div class="back-header">
+              <h2>Evil Eye</h2>
+              <div class="anime-label">Dan da Dan</div>
+            </div>
+            <div class="back-scroll">
+              <div class="card-info">
+                <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+                <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+                <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+              </div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
         </div>
       </div>
 
       <div class="personagem hidden" data-anime="dan-da-dan" data-name="Reiko Kashima" data-initial-hidden="true">
-        <div class="card-front">
-          <div class="card-image-area">
-            <img src="https://i.postimg.cc/4dQcQy4K/Picsart-25-11-03-00-37-03-585.jpg" alt="Reiko Kashima">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-image-area">
+              <img src="https://i.postimg.cc/4dQcQy4K/Picsart-25-11-03-00-37-03-585.jpg" alt="Reiko Kashima">
+            </div>
+            <h2>Reiko Kashima</h2>
           </div>
-          <h2>Reiko Kashima</h2>
+          <div class="card-back">
+            <div class="back-header">
+              <h2>Reiko Kashima</h2>
+              <div class="anime-label">Dan da Dan</div>
+            </div>
+            <div class="back-scroll">
+              <div class="card-info">
+                <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+                <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+                <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+              </div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
         </div>
       </div>
 
       <div class="personagem hidden" data-anime="dan-da-dan" data-name="Unji Zuma" data-initial-hidden="true">
-        <div class="card-front">
-          <div class="card-image-area">
-            <img src="https://i.postimg.cc/3rZjgSdR/Picsart-25-11-03-00-41-38-577.jpg" alt="Unji Zuma">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-image-area">
+              <img src="https://i.postimg.cc/3rZjgSdR/Picsart-25-11-03-00-41-38-577.jpg" alt="Unji Zuma">
+            </div>
+            <h2>Unji Zuma</h2>
           </div>
-          <h2>Unji Zuma</h2>
+          <div class="card-back">
+            <div class="back-header">
+              <h2>Unji Zuma</h2>
+              <div class="anime-label">Dan da Dan</div>
+            </div>
+            <div class="back-scroll">
+              <div class="card-info">
+                <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+                <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+                <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+              </div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
         </div>
       </div>
 
       <div class="personagem hidden" data-anime="dan-da-dan" data-name="Rin Sawaki" data-initial-hidden="true">
-        <div class="card-front">
-          <div class="card-image-area">
-            <img src="https://i.postimg.cc/YCPzvvj8/Picsart-25-11-03-00-35-03-843.jpg" alt="Rin Sawaki">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-image-area">
+              <img src="https://i.postimg.cc/YCPzvvj8/Picsart-25-11-03-00-35-03-843.jpg" alt="Rin Sawaki">
+            </div>
+            <h2>Rin Sawaki</h2>
           </div>
-          <h2>Rin Sawaki</h2>
+          <div class="card-back">
+            <div class="back-header">
+              <h2>Rin Sawaki</h2>
+              <div class="anime-label">Dan da Dan</div>
+            </div>
+            <div class="back-scroll">
+              <div class="card-info">
+                <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+                <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+                <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+              </div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
         </div>
       </div>
 
       <div class="personagem hidden" data-anime="dan-da-dan" data-name="Saint-Germain" data-initial-hidden="true">
-        <div class="card-front">
-          <div class="card-image-area">
-            <img src="https://i.postimg.cc/90BB01qr/Picsart-25-11-03-00-39-41-882.jpg" alt="Saint-Germain">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-image-area">
+              <img src="https://i.postimg.cc/90BB01qr/Picsart-25-11-03-00-39-41-882.jpg" alt="Saint-Germain">
+            </div>
+            <h2>Saint-Germain</h2>
           </div>
-          <h2>Saint-Germain</h2>
+          <div class="card-back">
+            <div class="back-header">
+              <h2>Saint-Germain</h2>
+              <div class="anime-label">Dan da Dan</div>
+            </div>
+            <div class="back-scroll">
+              <div class="card-info">
+                <div class="info-item"><strong>Idade</strong><span>Não informada</span></div>
+                <div class="info-item"><strong>Personalidade</strong><span>Adicione uma descrição.</span></div>
+                <div class="info-item"><strong>Curiosidade</strong><span>Adicione uma curiosidade.</span></div>
+              </div>
+            </div>
+            <div class="card-hint">TOQUE PARA VOLTAR</div>
+          </div>
         </div>
       </div>
 
       <div class="personagem" data-anime="dan-da-dan" data-name="Vamola">
-        <div class="card-front">
-          <div class="card-image-area">
-            <img src="https://i.postimg.cc/pdx7570Q/Novo-projeto-1-6B955F6.png" alt="Vamola">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-image-area">
+              <img src="https://i.postimg.cc/pdx7570Q/Novo-projeto-1-6B955F6.png" alt="Vamola">
+            </div>
+            <h2>Vamola</h2>
           </div>
-          <h2>Vamola</h2>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-  <button
-    class="carousel-btn next"
-    id="nextBtn"
-    aria-label="Próximos personagens"
-  >
-    &#10095;
-  </button>
-
-</main>
-
-<!-- MODAL VERTICAL DO PERSONAGEM -->
-<div class="character-modal-overlay" id="characterModalOverlay">
-  <div class="character-modal" id="characterModal">
-    <button class="modal-close-btn" id="modalCloseBtn" aria-label="Fechar modal">&times;</button>
-    
-    <div class="modal-info-column">
-      <div class="modal-header-info">
-        <h2 id="modalName">Nome do Personagem</h2>
-        <div class="modal-anime-label" id="modalUniverse">Universo</div>
-      </div>
-      <div class="modal-info-list" id="modalInfoList">
-        <!-- Preenchido dinamicamente via JS -->
-      </div>
-    </div>
-
-    <div class="modal-image-column">
-      <img id="modalImage" src="" alt="Personagem em corpo inteiro">
-    </div>
-  </div>
-</div>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const galleryWrap = document.getElementById("galleryWrap");
-  const mainGallery = document.getElementById("main-gallery");
-  const personagemCards = document.querySelectorAll(".personagem");
-  const prevBtn = document.getElementById("prevBtn");
-  const nextBtn = document.getElementById("nextBtn");
-  const filterButtons = document.querySelectorAll(".filtros button");
-  const searchInput = document.getElementById("characterSearch");
-  const clearSearchBtn = document.getElementById("clearSearch");
-  const visibleCountEl = document.getElementById("visibleCount");
-  const galleryPositionEl = document.getElementById("galleryPosition");
-  const progressFill = document.getElementById("progressFill");
-  const emptyState = document.getElementById("emptyState");
-
-  // Elementos do Modal
-  const modalOverlay = document.getElementById("characterModalOverlay");
-  const modalCloseBtn = document.getElementById("modalCloseBtn");
-  const modalName = document.getElementById("modalName");
-  const modalUniverse = document.getElementById("modalUniverse");
-  const modalInfoList = document.getElementById("modalInfoList");
-  const modalImage = document.getElementById("modalImage");
-
-  let currentFilter = "all";
-  let activeCardIndex = null;
-
-  // Função para abrir o modal vertical com os dados do personagem clicado
-  function openModal(cardElement) {
-    const name = cardElement.getAttribute("data-name") || cardElement.querySelector("h2").textContent;
-    const anime = cardElement.getAttribute("data-anime");
-    const imgSrc = cardElement.querySelector("img").src;
-    const universeText = cardElement.querySelector(".anime-label") ? cardElement.querySelector(".anime-label").textContent : anime;
-
-    modalName.textContent = name;
-    modalUniverse.textContent = universeText;
-    modalImage.src = imgSrc;
-    modalImage.alt = name;
-
-    // Capturar informações gerais do verso antigo ou gerar dinamicamente
-    // Caso existam itens de informação estruturados ou customizados
-    modalInfoList.innerHTML = `
-      <div class="modal-info-item"><strong>Idade</strong><span>16 anos</span></div>
-      <div class="modal-info-item"><strong>Gênero</strong><span>Feminino</span></div>
-      <div class="modal-info-item"><strong>Sexualidade</strong><span>Heterossexual</span></div>
-      <div class="modal-info-item"><strong>Obra</strong><span>${universeText}</span></div>
-      <div class="modal-info-item"><strong>Personalidade</strong><span>Extrovertida, corajosa, impulsiva, teimosa, sincera e protetora. Tem pavio curto, mas também um lado carinhoso e romântico.</span></div>
-      <div class="modal-info-item"><strong>Habilidade / Destaque</strong><span>Psicocinese, permitindo mover objetos, criar barreiras e manipular energia com seus poderes mentais.</span></div>
-    `;
-
-    modalOverlay.classList.add("active");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeModal() {
-    modalOverlay.classList.remove("active");
-    document.body.style.overflow = "";
-  }
-
-  modalCloseBtn.addEventListener("click", closeModal);
-  modalOverlay.addEventListener("click", (e) => {
-    if (e.target === modalOverlay) closeModal();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
-  });
-
-  // Evento de toque/clique no card para abrir o modal
-  personagemCards.forEach(card => {
-    card.addEventListener("click", () => {
-      openModal(card);
-    });
-  });
-
-  // Filtros e Pesquisa
-  function filterAndSearch() {
-    const query = searchInput.value.toLowerCase().trim();
-    let visibleCount = 0;
-
-    personagemCards.forEach(card => {
-      const anime = card.getAttribute("data-anime");
-      const name = card.getAttribute("data-name").toLowerCase();
-      const matchesFilter = (currentFilter === "all" || anime === currentFilter);
-      const matchesSearch = name.includes(query);
-
-      if (matchesFilter && matchesSearch) {
-        card.classList.remove("hidden");
-        visibleCount++;
-      } else {
-        card.classList.add("hidden");
-      }
-    });
-
-    visibleCountEl.textContent = visibleCount;
-    if (visibleCount === 0) {
-      emptyState.classList.add("visible");
-    } else {
-      emptyState.classList.remove("visible");
-    }
-
-    updateScrollState();
-  }
-
-  filterButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      filterButtons.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentFilter = btn.getAttribute("data-filter");
-      filterAndSearch();
-    });
-  });
-
-  searchInput.addEventListener("input", () => {
-    if (searchInput.value.trim().length > 0) {
-      clearSearchBtn.classList.add("visible");
-    } else {
-      clearSearchBtn.classList.remove("visible");
-    }
-    filterAndSearch();
-  });
-
-  clearSearchBtn.addEventListener("click", () => {
-    searchInput.value = "";
-    clearSearchBtn.classList.remove("visible");
-    filterAndSearch();
-  });
-
-  // Carrossel navegação
-  function getVisibleCards() {
-    return Array.from(personagemCards).filter(c => !c.classList.contains("hidden"));
-  }
-
-  function updateScrollState() {
-    const visibleCards = getVisibleCards();
-    const total = visibleCards.length;
-    
-    if (total === 0) {
-      galleryPositionEl.innerHTML = `<span>00</span> / 00`;
-      progressFill.style.width = "0%";
-      prevBtn.disabled = true;
-      nextBtn.disabled = true;
-      return;
-    }
-
-    const scrollLeft = galleryWrap.scrollLeft;
-    const maxScrollLeft = galleryWrap.scrollWidth - galleryWrap.clientWidth;
-
-    prevBtn.disabled = scrollLeft <= 10;
-    nextBtn.disabled = scrollLeft >= maxScrollLeft - 10;
-
-    // Calcular progresso
-    const progress = maxScrollLeft > 0 ? (scrollLeft / maxScrollLeft) * 100 : 0;
-    progressFill.style.width = `${progress}%`;
-
-    // Descobrir card central/ativo
-    let closestIndex = 0;
-    let minDistance = Infinity;
-    const containerCenter = galleryWrap.clientWidth / 2;
-
-    visibleCards.forEach((card, index) => {
-      const cardCenter = card.offsetLeft - galleryWrap.scrollLeft + (card.offsetWidth / 2);
-      const distance = Math.abs(containerCenter - cardCenter);
-      if (distance < minDistance) {
-        minDistance = distance;
-        closestIndex = index;
-      }
-    });
-
-    visibleCards.forEach((card, index) => {
-      if (index === closestIndex) {
-        card.classList.add("active-card");
-      } else {
-        card.classList.remove("active-card");
-      }
-    });
-
-    const currentNum = String(closestIndex + 1).padStart(2, "0");
-    const totalNum = String(total).padStart(2, "0");
-    galleryPositionEl.innerHTML = `<span>${currentNum}</span> / ${totalNum}`;
-  }
-
-  galleryWrap.addEventListener("scroll", updateScrollState);
-
-  prevBtn.addEventListener("click", () => {
-    const visibleCards = getVisibleCards();
-    if (visibleCards.length === 0) return;
-    galleryWrap.scrollBy({ left: -340, behavior: "smooth" });
-  });
-
-  nextBtn.addEventListener("click", () => {
-    const visibleCards = getVisibleCards();
-    if (visibleCards.length === 0) return;
-    galleryWrap.scrollBy({ left: 340, behavior: "smooth" });
-  });
-
-  // Inicialização
-  filterAndSearch();
-});
-</script>
-
-</body>
-</html>
+          <div class="card-back">
+            <div class="back-header">
+              <h2>Vamola</h2>
+              <div class="anime-label">Dan da Dan</div>
+            </div>
+            <div class="back-scroll">
+              <div class="card-info">
+                <div class
