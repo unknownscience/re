@@ -604,28 +604,32 @@ overflow-wrap:anywhere
 
 /* IMAGEM INDEPENDENTE DO CARD NORMAL */
 
+/* RETRATO VERTICAL NO CELULAR */
+
 .modal-portrait{
-flex:0 0 38%;
-min-height:0;
-width:min(100%, 260px);
-align-self:center;
-border:0;
-padding:0;
-background:transparent;
-display:flex;
-align-items:center;
-justify-content:center;
+    flex:0 0 48%;
+    width:100%;
+    min-height:280px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    padding:0;
+    border:0;
+    background:transparent;
 }
 
 .modal-portrait img{
-width:100%;
-height:100%;
-max-width:100%;
-max-height:100%;
-object-fit:contain;
-object-position:center;
-border:0;
-border-radius:0;
+    display:block;
+    width:auto;
+    height:100%;
+    max-width:100%;
+    max-height:100%;
+    aspect-ratio:9 / 16;
+    object-fit:contain;
+    object-position:center;
+    border:0;
+    border-radius:0;
 }
 
 /* Sem moldura decorativa */
